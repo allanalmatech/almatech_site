@@ -82,21 +82,19 @@ if ($db instanceof mysqli && function_exists('setting_get')) {
   <div class="container py-5">
     <div class="row g-4 align-items-center">
       <div class="col-lg-8">
-        <div class="badge-soft mb-3">
-          <i class="bi bi-briefcase-fill me-1"></i> Portfolio
-        </div>
-        <h1 class="display-6 fw-bold mb-3">Projects we’ve delivered for clients.</h1>
+        <div class="eyebrow">Our work</div>
+        <h1 class="display-6 fw-bold mb-3">Real projects. Real businesses. Real results.</h1>
         <p class="lead <?= $projectsHeroTextClass ?> mb-0">
-          Explore our work across websites, branding, digital marketing, IT support, and connectivity solutions.
+          From school and SACCO systems to company websites and brands, see how we help organisations work faster and win more customers.
         </p>
       </div>
 
       <div class="col-lg-4">
         <div class="hero-card p-4">
-          <div class="fw-semibold mb-2">Want something similar?</div>
-          <p class="text-muted small mb-3">Tell us what you need and we’ll recommend the best approach and quote.</p>
+          <h2 class="h5 mb-2">Want results like these?</h2>
+          <p class="text-muted small mb-3">Tell us about your project and we will recommend the best approach, with a clear quote.</p>
           <a href="contact.php" class="btn btn-orange w-100 btn-lg">
-            Get a Quote <i class="bi bi-arrow-right ms-1"></i>
+            Get a free quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -110,8 +108,8 @@ if ($db instanceof mysqli && function_exists('setting_get')) {
 
     <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
       <div>
-        <h2 class="h3 fw-bold mb-1">All Projects</h2>
-        <p class="text-muted mb-0">Filter by category to find what you need.</p>
+        <h2 class="h3 fw-bold mb-1">Browse our projects</h2>
+        <p class="text-muted mb-0">Filter by category to find work like yours.</p>
       </div>
 
       <div class="d-flex flex-wrap gap-2" id="projectFilters">
@@ -180,7 +178,7 @@ if ($db instanceof mysqli && function_exists('setting_get')) {
         <div class="col-12">
           <div class="text-center py-5">
             <h3 class="mb-2">No projects found</h3>
-            <p class="text-muted mb-0">Check back later for our latest work.</p>
+            <p class="text-muted mb-0">New case studies are on the way. Ask us for examples in your industry.</p>
           </div>
         </div>
       <?php endif; ?>
@@ -195,12 +193,12 @@ if ($db instanceof mysqli && function_exists('setting_get')) {
     <div class="cta p-4 p-md-5">
       <div class="row align-items-center g-3">
         <div class="col-lg-8">
-          <h2 class="h4 fw-bold mb-2">Need a website + dashboard like these projects?</h2>
-          <p class="mb-0 text-muted">We can build a complete system: public site + admin panel to manage content, leads, and updates.</p>
+          <h2 class="h4 fw-bold mb-2">Your project could be next.</h2>
+          <p class="mb-0 text-muted">Tell us what you want to achieve. We will design it, build it and support it, so you can focus on running your business.</p>
         </div>
         <div class="col-lg-4 text-lg-end">
           <a href="contact.php" class="btn btn-orange btn-lg w-100 w-lg-auto">
-            Start a Project <i class="bi bi-arrow-right ms-1"></i>
+            Start my project <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -209,96 +207,6 @@ if ($db instanceof mysqli && function_exists('setting_get')) {
 </section>
 
 <!-- Page styles (keep here or move to your CSS file) -->
-<style>
-  .project-card{
-    border:1px solid #e2e8f0;
-    border-radius:18px;
-    overflow:hidden;
-    background:#fff;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .project-card:hover{
-    transform:translateY(-2px);
-    box-shadow:0 10px 30px rgba(15,23,42,.10);
-  }
-  .project-cover{
-    position:relative;
-    height:210px;
-    background:#fff7ed;
-  }
-  .project-cover img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-  }
-  .project-cover-fallback{
-    width:100%;
-    height:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#fff7ed;
-    color:#f97316;
-    font-size:2rem;
-  }
-  .project-badge{
-    position:absolute;
-    top:12px;
-    left:12px;
-    padding:6px 10px;
-    border-radius:999px;
-    background:rgba(255,255,255,.92);
-    border:1px solid rgba(249,115,22,.22);
-    color:#c2410c;
-    font-weight:800;
-    font-size:.75rem;
-  }
-  .project-body{ padding:18px; }
-  .project-meta{
-    display:flex;
-    gap:14px;
-    font-size:.875rem;
-    color:#64748b;
-    flex-wrap:wrap;
-  }
-  .project-meta i{ color:#f97316; }
-
-  .btn-orange{
-    background:#f97316 !important;
-    border-color:#f97316 !important;
-    color:#fff !important;
-  }
-  .btn-orange:hover{
-    background:#ea580c !important;
-    border-color:#ea580c !important;
-    color:#fff !important;
-  }
-  .btn-outline-orange{
-    background:transparent !important;
-    border:1px solid #f97316 !important;
-    color:#f97316 !important;
-  }
-  .btn-outline-orange:hover{
-    background:#fff7ed !important;
-    color:#ea580c !important;
-    border-color:#ea580c !important;
-  }
-
-  /* Filter button styling (if you don't already have it) */
-  .btn-filter{
-    border:1px solid #e2e8f0;
-    background:#fff;
-    border-radius:999px;
-    padding:.45rem .85rem;
-    font-weight:600;
-  }
-  .btn-filter.active{
-    border-color:#f97316;
-    background:#fff7ed;
-    color:#c2410c;
-  }
-</style>
 
 <!-- Simple filter JS -->
 <script>

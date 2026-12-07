@@ -73,7 +73,7 @@ $nav_items = [
   'home'         => ['title'=>'Home',         'href'=> $BASE . '/index.php'],
   'about'        => ['title'=>'About',        'href'=> $BASE . '/about.php'],
   'services'     => ['title'=>'Services',     'href'=> $BASE . '/services.php'],
-  'projects'     => ['title'=>'Projects',     'href'=> $BASE . '/projects.php'],
+  'projects'     => ['title'=>'Our Work',     'href'=> $BASE . '/projects.php'],
   'blog'         => ['title'=>'Blog',         'href'=> $BASE . '/blog.php'],
   'team'         => ['title'=>'Team',         'href'=> $BASE . '/team.php'],
   'testimonials' => ['title'=>'Testimonials', 'href'=> $BASE . '/testimonials.php'],
@@ -183,7 +183,7 @@ $nav_items = [
   'home'         => ['title'=>'Home',         'href'=> $BASE . '/index.php'],
   'about'        => ['title'=>'About',        'href'=> $BASE . '/about.php'],
   'services'     => ['title'=>'Services',     'href'=> $BASE . '/services.php'],
-  'projects'     => ['title'=>'Projects',     'href'=> $BASE . '/projects.php'],
+  'projects'     => ['title'=>'Our Work',     'href'=> $BASE . '/projects.php'],
   'blog'         => ['title'=>'Blog',         'href'=> $BASE . '/blog.php'],
   'team'         => ['title'=>'Team',         'href'=> $BASE . '/team.php'],
   'testimonials' => ['title'=>'Testimonials', 'href'=> $BASE . '/testimonials.php'],
@@ -215,13 +215,35 @@ if ($db instanceof mysqli) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <title><?= h($page_title) ?></title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="<?= h($meta_description_value) ?>">
+  <meta name="theme-color" content="#0B1220">
   <link rel="canonical" href="<?= h($canonical_url_value) ?>">
+
+  <?php /* Apply saved theme + accessibility choices before first paint (no flash). */ ?>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('at-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        d.setAttribute('data-theme', t);
+        d.setAttribute('data-bs-theme', t);
+        var a = JSON.parse(localStorage.getItem('at-a11y') || '{}');
+        if (a.text === 1 || a.text === 2) d.classList.add('a11y-text-' + a.text);
+        ['contrast', 'readable', 'links', 'spacing', 'no-motion'].forEach(function (k) {
+          if (a[k]) d.classList.add('a11y-' + k);
+        });
+      } catch (e) {}
+    })();
+  </script>
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="<?= h($page_title) ?>">
@@ -242,11 +264,14 @@ if ($db instanceof mysqli) {
     <link rel="icon" href="<?= h($favicon_url) ?>">
   <?php endif; ?>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/main.css">
+  <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/main.css?v=2">
   <?php if (($active ?? '') === 'shop'): ?>
-    <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/shop.css">
+    <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/shop.css?v=2">
   <?php endif; ?>
   <?php if ($recaptcha_site_key !== ''): ?>
     <script src="https://www.google.com/recaptcha/api.js?render=<?= h($recaptcha_site_key) ?>"></script>
@@ -256,27 +281,30 @@ if ($db instanceof mysqli) {
   <?php endif; ?>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <!-- Top bar -->
 <div class="topbar py-2 d-none d-lg-block">
-  <div class="container d-flex justify-content-between small">
-    <div>
-      <button type="button" class="topbar-location-link btn btn-link p-0 border-0 text-decoration-none" data-bs-toggle="modal" data-bs-target="#shopLocationModal" aria-label="Open shop location map">
-        <i class="bi bi-geo-alt"></i> <?= h($topbar_location) ?>
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-4">
+      <button type="button" class="topbar-location-link btn btn-link p-0 border-0 text-decoration-none" data-bs-toggle="modal" data-bs-target="#shopLocationModal" aria-label="Show our office location on a map">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i> <?= h($topbar_location) ?>
       </button>
+      <span class="topbar-meta"><i class="bi bi-clock" aria-hidden="true"></i> Support available 24/7</span>
     </div>
     <div class="d-flex gap-2">
       <?php if (!empty($topbar_social['facebook'])): ?>
-        <a href="<?= h(normalize_social_url($topbar_social['facebook'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="<?= h(normalize_social_url($topbar_social['facebook'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="Alma Tech on Facebook (opens in a new tab)"><i class="bi bi-facebook" aria-hidden="true"></i></a>
       <?php endif; ?>
       <?php if (!empty($topbar_social['instagram'])): ?>
-        <a href="<?= h(normalize_social_url($topbar_social['instagram'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="<?= h(normalize_social_url($topbar_social['instagram'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="Alma Tech on Instagram (opens in a new tab)"><i class="bi bi-instagram" aria-hidden="true"></i></a>
       <?php endif; ?>
       <?php if (!empty($topbar_social['linkedin'])): ?>
-        <a href="<?= h(normalize_social_url($topbar_social['linkedin'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="<?= h(normalize_social_url($topbar_social['linkedin'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="Alma Tech on LinkedIn (opens in a new tab)"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
       <?php endif; ?>
       <?php if (!empty($topbar_social['tiktok'])): ?>
-        <a href="<?= h(normalize_social_url($topbar_social['tiktok'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        <a href="<?= h(normalize_social_url($topbar_social['tiktok'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="Alma Tech on TikTok (opens in a new tab)"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
       <?php endif; ?>
     </div>
   </div>
@@ -286,13 +314,14 @@ if ($db instanceof mysqli) {
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="shopLocationModalLabel"><i class="bi bi-geo-alt-fill me-1 text-orange"></i> Shop Location</h5>
+        <h2 class="modal-title h5" id="shopLocationModalLabel"><i class="bi bi-geo-alt-fill me-1 text-orange" aria-hidden="true"></i> Visit our office</h2>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-0">
         <?php if ($topbar_map_src !== ''): ?>
           <iframe
             src="<?= h($topbar_map_src) ?>"
+            title="Map showing the Alma Tech Consults office"
             width="100%"
             height="420"
             style="border:0; display:block;"
@@ -314,48 +343,64 @@ if ($db instanceof mysqli) {
 </div>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg bg-white sticky-top nav-shadow">
+<nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
   <div class="container">
-    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="<?= h($BASE) ?>/index.php">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="<?= h($BASE) ?>/index.php" aria-label="Alma Tech Consults, home">
       <?php if ($logo_url): ?>
-        <img src="<?= h($logo_url) ?>" style="height:32px">
+        <img src="<?= h($logo_url) ?>" alt="" width="40" height="34">
       <?php else: ?>
-        <span class="brand-dot"></span>
+        <span class="brand-dot" aria-hidden="true"></span>
       <?php endif; ?>
-      Alma Tech Consults
+      <span>Alma Tech <span class="brand-sub">Consults</span></span>
     </a>
 
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMain">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to dark theme">
+        <i class="bi bi-moon-stars-fill" aria-hidden="true"></i><i class="bi bi-sun-fill" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#a11yPanel" aria-controls="a11yPanel" aria-label="Accessibility options">
+        <i class="bi bi-universal-access" aria-hidden="true"></i>
+      </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+    </div>
 
     <div class="collapse navbar-collapse" id="navMain">
-      <ul class="navbar-nav ms-auto gap-lg-2">
+      <ul class="navbar-nav ms-auto gap-lg-1">
         <?php foreach ($nav_order as $slug): ?>
           <?php
             if (empty($visible_links[$slug])) continue;
             if (!isset($nav_items[$slug])) continue;
             $item = $nav_items[$slug];
-            $activeClass = (($active ?? '') === $slug) ? 'active' : '';
+            $isActive = (($active ?? '') === $slug);
           ?>
           <li class="nav-item">
-            <a class="nav-link <?= $activeClass ?>" href="<?= h($item['href']) ?>">
+            <a class="nav-link <?= $isActive ? 'active' : '' ?>" href="<?= h($item['href']) ?>"<?= $isActive ? ' aria-current="page"' : '' ?>>
               <?= h($item['title']) ?>
             </a>
           </li>
         <?php endforeach; ?>
       </ul>
 
-      <div class="ms-lg-3 d-flex gap-2">
+      <div class="nav-tools ms-lg-3">
+        <button type="button" class="icon-btn theme-toggle d-none d-lg-inline-grid" data-theme-toggle aria-label="Switch to dark theme" title="Light / dark theme">
+          <i class="bi bi-moon-stars-fill" aria-hidden="true"></i><i class="bi bi-sun-fill" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn d-none d-lg-inline-grid" data-bs-toggle="offcanvas" data-bs-target="#a11yPanel" aria-controls="a11yPanel" aria-label="Accessibility options" title="Accessibility options">
+          <i class="bi bi-universal-access" aria-hidden="true"></i>
+        </button>
         <?php if (!empty($visible_links['shop'] ?? false)): ?>
-          <a href="<?= h($shop_href) ?>" class="btn btn-outline-orange" title="Shop" aria-label="Shop">
-            <i class="bi bi-cart3 me-1"></i> Shop
+          <a href="<?= h($shop_href) ?>" class="btn btn-outline-orange" aria-label="Shop">
+            <i class="bi bi-bag" aria-hidden="true"></i> Shop
           </a>
         <?php endif; ?>
-        <a href="<?= h($BASE) ?>/contact.php" class="btn btn-whatsapp-icon rounded-circle">
-          <i class="bi bi-whatsapp"></i>
+        <a href="<?= h($BASE) ?>/contact.php" class="btn btn-orange">
+          Let&rsquo;s talk <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
     </div>
   </div>
 </nav>
+
+<main id="main" tabindex="-1">

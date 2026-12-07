@@ -75,7 +75,7 @@ if (!empty($m['skills'])) {
     <div class="row g-4 align-items-center">
       <div class="col-lg-4">
         <div class="service-card">
-          <div style="width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#f2f2f2;">
+          <div style="width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--color-surface-2);">
             <?php if ($img): ?>
               <img src="<?= h($img) ?>" alt="<?= h((string)$m['name']) ?>" style="width:100%;height:100%;object-fit:cover;">
             <?php else: ?>

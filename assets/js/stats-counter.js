@@ -77,7 +77,13 @@
           }
 
           const duration = parseInt(el.getAttribute("data-duration") || "1200", 10);
-          animateCount(el, number, prefix, suffix, duration);
+          const reduce = document.documentElement.classList.contains("a11y-no-motion") ||
+            (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          if (reduce) {
+            el.textContent = `${prefix}${formatNumber(number)}${suffix}`;
+          } else {
+            animateCount(el, number, prefix, suffix, duration);
+          }
 
           obs.unobserve(el);
         });
