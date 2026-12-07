@@ -84,7 +84,7 @@ if ($stmt) {
 if (!$about) {
   $about = [
     'hero_title' => 'About Us',
-    'hero_subtitle' => 'We help businesses build, fix, and scale with technology.',
+    'hero_subtitle' => 'We help businesses build, fix and scale with technology.',
     'story' => 'We deliver modern websites, branding, ICT support, and digital growth strategies that are practical for real businesses in Uganda.',
     'mission' => 'To provide dependable ICT and digital services that help organizations operate efficiently, look professional online, and grow through technology.',
     'vision' => 'To be a leading technology partner for businesses across Uganda and the region—delivering systems, websites, and support that last.',
@@ -170,10 +170,7 @@ if ($stmt) {
   <div class="container py-5">
     <div class="row g-4 align-items-center">
       <div class="col-lg-7">
-        <div class="badge-soft mb-3">
-          <i class="bi bi-people-fill me-1"></i>
-          <?= h($about['hero_title'] ?? 'About Us') ?>
-        </div>
+        <div class="eyebrow"><?= h($about['hero_title'] ?? 'About Us') ?></div>
         <h1 class="display-6 fw-bold mb-3">
           <?= h($about['hero_subtitle'] ?? '') ?>
         </h1>
@@ -186,7 +183,7 @@ if ($stmt) {
 
       <div class="col-lg-5">
         <div class="hero-card p-4">
-          <div class="fw-semibold mb-2">What we're known for</div>
+          <h2 class="h5 mb-3">What clients count on us for</h2>
           <ul class="list-unstyled m-0 small text-muted">
             <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Fast turnaround & clear communication</li>
             <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Clean, responsive design</li>
@@ -222,7 +219,7 @@ if ($stmt) {
     <div class="d-flex justify-content-between align-items-end gap-3 mb-3">
       <div>
         <h2 class="h3 fw-bold mb-1">Our Values</h2>
-        <p class="text-muted mb-0">The principles that guide everything we do.</p>
+        <p class="text-muted mb-0">The promises behind every project we take on.</p>
       </div>
     </div>
 
@@ -279,7 +276,7 @@ if ($stmt) {
     <div class="d-flex justify-content-between align-items-end gap-3 mb-3">
       <div>
         <h2 class="h3 fw-bold mb-1">Our Team</h2>
-        <p class="text-muted mb-0">The people building and supporting your systems.</p>
+        <p class="text-muted mb-0">The people who will design, build and support your project.</p>
       </div>
     </div>
 
@@ -297,7 +294,7 @@ if ($stmt) {
             <a class="text-decoration-none" href="team.php?slug=<?= h((string)$m['slug']) ?>" style="width:320px;">
               <div class="service-card h-100">
                 <div class="d-flex gap-3 align-items-center">
-                  <div style="width:64px;height:64px;border-radius:18px;overflow:hidden;background:#f2f2f2;flex:0 0 auto;">
+                  <div style="width:64px;height:64px;border-radius:18px;overflow:hidden;background:var(--color-surface-2);flex:0 0 auto;">
                     <?php if ($img): ?>
                       <img src="<?= h($img) ?>" alt="<?= h((string)$m['name']) ?>" style="width:100%;height:100%;object-fit:cover;">
                     <?php else: ?>
@@ -318,7 +315,7 @@ if ($stmt) {
                 <?php endif; ?>
 
                 <div class="mt-3 small text-orange fw-semibold">
-                  View Profile <i class="bi bi-arrow-right ms-1"></i>
+                  View Profile <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </div>
               </div>
             </a>
@@ -339,7 +336,7 @@ if ($stmt) {
     <div class="d-flex justify-content-between align-items-end gap-3 mb-3">
       <div>
         <h2 class="h3 fw-bold mb-1">Testimonials</h2>
-        <p class="text-muted mb-0">What clients say after working with us.</p>
+        <p class="text-muted mb-0">Don’t take our word for it. Here is what our clients say.</p>
       </div>
     </div>
 
@@ -351,7 +348,7 @@ if ($stmt) {
           <?php foreach ($testimonials as $t): ?>
             <div class="service-card" style="width:360px;">
               <div class="d-flex gap-3 align-items-center mb-2">
-                <div style="width:52px;height:52px;border-radius:16px;overflow:hidden;background:#f2f2f2;">
+                <div style="width:52px;height:52px;border-radius:16px;overflow:hidden;background:var(--color-surface-2);">
                   <?php if (!empty($t['photo'])): ?>
                     <img src="<?= rtrim((string)BASE_URL, '/') ?>/uploads/testimonials/<?= h((string)$t['photo']) ?>"
                          alt="<?= h((string)($t['client_name'] ?? ($t['name'] ?? 'Client'))) ?>"

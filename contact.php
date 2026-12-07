@@ -155,7 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($phone === '' || mb_strlen($phone) < 7) $errors[] = "Please enter a valid phone number.";
   if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Please enter a valid email (or leave it blank).";
   if ($service === '') $errors[] = "Please select a service.";
-  if ($message === '' || mb_strlen($message) < 10) $errors[] = "Please write a short message (at least 10 characters).";
+  if ($message === '' || mb_strlen($message) < 10) $errors[] = "Please tell us a little more (at least 10 characters).";
 
   if (!$errors) {
 
@@ -200,19 +200,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <div class="container py-5">
     <div class="row g-4 align-items-center">
       <div class="col-lg-7">
-        <div class="badge-soft mb-3">
-          <i class="bi bi-chat-dots-fill me-1"></i> Contact Us
-        </div>
+        <div class="eyebrow">Contact us</div>
 
-        <h1 class="display-6 fw-bold mb-3">Let’s talk about your project.</h1>
+        <h1 class="display-6 fw-bold mb-3">Let’s build something your customers will love.</h1>
         <p class="lead <?= $contactHeroTextClass ?> mb-0">
-          Send a message and we’ll respond quickly. You can also reach us on WhatsApp for fast support.
+          Tell us a little about your business and what you want to achieve. A real person will reply within a few hours with honest advice and next steps. Prefer chatting? WhatsApp is the fastest way to reach us.
         </p>
       </div>
 
       <div class="col-lg-5">
         <div class="hero-card p-4">
-          <div class="fw-semibold mb-2">Quick Contacts</div>
+          <h2 class="h5 mb-3">Reach us directly</h2>
           <div class="small text-muted">
             <div class="mb-2"><i class="bi bi-geo-alt me-1 text-orange"></i><?= h($contact_location) ?></div>
             <div class="mb-2"><i class="bi bi-envelope me-1 text-orange"></i><?= h($contact_email) ?></div>
@@ -232,7 +230,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <div class="col-lg-7">
         <div class="service-card">
-          <h2 class="h4 fw-bold mb-3">Send us a message</h2>
+          <h2 class="h4 fw-bold mb-2">Send us a message</h2>
+          <p class="text-muted small mb-4">Fields marked * are required. The more you tell us, the more useful our first reply will be.</p>
 
           <?php if ($ok): ?>
             <div class="alert alert-success">✅ Message received! We’ll get back to you shortly.</div>
@@ -240,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <?php if ($errors): ?>
             <div class="alert alert-danger">
-              <div class="fw-semibold mb-1">Please fix the following:</div>
+              <div class="fw-semibold mb-1">Almost there. Please check the following:</div>
               <ul class="mb-0">
                 <?php foreach ($errors as $e): ?>
                   <li><?= h($e) ?></li>
@@ -293,7 +292,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="col-12">
               <label class="form-label">Message *</label>
               <textarea class="form-control" name="message" rows="5" placeholder="Tell us what you need..." required><?= h($message) ?></textarea>
-              <div class="form-text">Include your budget range and timeline if you can.</div>
+              <div class="form-text">Tip: mention your budget range and when you would like to launch.</div>
             </div>
 
             <?php if ($useRecaptcha): ?>
@@ -314,7 +313,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               </button>
 
               <a class="btn btn-whatsapp btn-lg" href="<?= h($wa_link) ?>" target="_blank" rel="noopener" data-wa-compose data-wa-number="<?= h($wa_number_digits) ?>">
-                WhatsApp Instead <i class="bi bi-arrow-right ms-1"></i>
+                WhatsApp Instead <i class="bi bi-arrow-right" aria-hidden="true"></i>
               </a>
             </div>
           </form>
@@ -323,7 +322,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <div class="col-lg-5">
         <div class="service-card mb-3">
-          <h3 class="h6 fw-bold mb-2">Office Location</h3>
+          <h3 class="h6 fw-bold mb-2">Visit our office</h3>
 
           <div class="map-embed">
             <?php if (!empty(trim($map_embed))): ?>

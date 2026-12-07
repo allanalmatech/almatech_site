@@ -209,9 +209,7 @@ $filteredCount = count($posts);
   <div class="container py-5">
     <div class="row g-4 align-items-center">
       <div class="col-lg-8">
-        <div class="badge-soft mb-3">
-          <i class="bi bi-journal-text me-1"></i> Blog & Updates
-        </div>
+        <div class="eyebrow">Blog</div>
         
         <!-- Search for small devices -->
         <div id="mobileSearch" class="mb-3 d-none">
@@ -225,7 +223,7 @@ $filteredCount = count($posts);
           </form>
         </div>
         
-        <h1 class="display-6 fw-bold mb-3">Tips, guides, and updates from Alma Tech.</h1>
+        <h1 class="display-6 fw-bold mb-3">Practical tech advice for growing businesses.</h1>
         <p class="lead <?= $blogHeroTextClass ?> mb-0">
           Learn about websites, marketing, ICT support, and technology for business growth in Uganda.
         </p>
@@ -233,10 +231,10 @@ $filteredCount = count($posts);
 
       <div class="col-lg-4">
         <div class="hero-card p-4">
-          <div class="fw-semibold mb-2">Looking for help?</div>
-          <p class="text-muted small mb-3">We can build your website + admin dashboard or support your ICT setup.</p>
+          <h2 class="h5 mb-2">Rather have us do it?</h2>
+          <p class="text-muted small mb-3">Skip the trial and error. We can build your website, set up your systems or look after your IT.</p>
           <a href="contact.php" class="btn btn-orange w-100 btn-lg">
-            Talk to Us <i class="bi bi-arrow-right ms-1"></i>
+            Talk to Us <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -298,7 +296,7 @@ $filteredCount = count($posts);
 
             <div class="mt-auto">
               <a class="btn btn-orange btn-lg" href="blog-post.php?slug=<?= urlencode((string)$featured['slug']) ?>">
-                Read Article <i class="bi bi-arrow-right ms-1"></i>
+                Read Article <i class="bi bi-arrow-right" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -342,7 +340,7 @@ $filteredCount = count($posts);
         <div class="col-12">
           <div class="service-card">
             <div class="fw-semibold mb-1">No posts found</div>
-            <div class="text-muted">Try a different search or category.</div>
+            <div class="text-muted">Try a different word or category, or ask us directly. We are happy to help.</div>
           </div>
         </div>
       <?php endif; ?>
@@ -379,7 +377,7 @@ $filteredCount = count($posts);
 
               <div class="mt-auto">
                 <a class="btn btn-orange w-100" href="blog-post.php?slug=<?= urlencode((string)$p['slug']) ?>">
-                  Read More <i class="bi bi-arrow-right ms-1"></i>
+                  Read More <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -397,12 +395,12 @@ $filteredCount = count($posts);
     <div class="cta p-4 p-md-5">
       <div class="row align-items-center g-3">
         <div class="col-lg-8">
-          <h2 class="h4 fw-bold mb-2">Want your business online professionally?</h2>
-          <p class="mb-0 text-muted">We build fast websites and systems with admin dashboards to manage everything.</p>
+          <h2 class="h4 fw-bold mb-2">Ready to turn visitors into customers?</h2>
+          <p class="mb-0 text-muted">We build fast, beautiful websites and systems you can manage yourself, then help you grow with them.</p>
         </div>
         <div class="col-lg-4 text-lg-end">
           <a href="contact.php" class="btn btn-orange btn-lg w-100 w-lg-auto">
-            Get Started <i class="bi bi-arrow-right ms-1"></i>
+            Get Started <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>

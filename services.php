@@ -90,32 +90,30 @@ if ($stmt) {
   <div class="container py-5">
     <div class="row g-4 align-items-center">
       <div class="col-lg-7">
-        <div class="badge-soft mb-3">
-          <i class="bi bi-grid-1x2-fill me-1"></i> Services
-        </div>
-        <h1 class="display-6 fw-bold mb-3">Everything you need for business technology & growth.</h1>
+        <div class="eyebrow">Services</div>
+        <h1 class="display-6 fw-bold mb-3">Technology services that pay for themselves.</h1>
         <p class="lead <?= $servicesHeroTextClass ?> mb-4">
-          We deliver ICT solutions, web systems, branding, marketing, and support — with a focus on quality, speed, and results.
+          Websites, custom systems, branding, marketing and IT support, delivered by one team that measures success by the customers and hours you gain.
         </p>
 
         <div class="d-flex flex-wrap gap-2">
           <a href="contact.php" class="btn btn-orange btn-lg">
-            Get a Quote <i class="bi bi-arrow-right ms-1"></i>
+            Get a free quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
           <a href="#service-list" class="btn btn-outline-orange btn-lg">
-            Browse Services
+            Browse services
           </a>
         </div>
       </div>
 
       <div class="col-lg-5">
         <div class="hero-card p-4">
-          <div class="fw-semibold mb-2">How we work</div>
+          <h2 class="h5 mb-3">How we work with you</h2>
           <ul class="list-unstyled m-0 small text-muted">
-            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Understand your needs</li>
-            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Provide a clear quote & timeline</li>
-            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Deliver and test quality</li>
-            <li class="mb-0"><i class="bi bi-check-circle text-orange me-2"></i> Support after delivery</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> We listen first and learn how your business really runs</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> You get a clear, fixed quote and timeline, with no surprises</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> We build, test and show progress at every step</li>
+            <li class="mb-0"><i class="bi bi-check-circle text-orange me-2"></i> We stay with you after launch with training and support</li>
           </ul>
         </div>
       </div>
@@ -128,12 +126,13 @@ if ($stmt) {
   <div class="container">
     <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
       <div>
-        <h2 class="h3 fw-bold mb-1">Our Services</h2>
-        <p class="text-muted mb-0">Choose a service and request a quote. We respond quickly.</p>
+        <div class="eyebrow">What we offer</div>
+        <h2 class="h3 fw-bold mb-1">Choose where you want to grow</h2>
+        <p class="text-muted mb-0">Open any service to see what is included, then ask for a quote. We reply within hours, not days.</p>
       </div>
 
       <a href="contact.php" class="btn btn-outline-orange d-none d-lg-block">
-        <i class="bi bi-chat-dots me-1"></i> Talk to Us
+        <i class="bi bi-chat-dots" aria-hidden="true"></i> Talk to us
       </a>
     </div>
 
@@ -197,7 +196,7 @@ if ($stmt) {
     <!-- Talk to Us button for small screens -->
     <div class="text-center d-lg-none mt-4">
       <a href="contact.php" class="btn btn-outline-orange btn-lg w-100">
-        <i class="bi bi-chat-dots me-1"></i> Talk to Us
+        <i class="bi bi-chat-dots" aria-hidden="true"></i> Talk to us
       </a>
     </div>
   </div>
@@ -208,17 +207,17 @@ if ($stmt) {
   <div class="container">
     <div class="row g-4 align-items-center">
       <div class="col-lg-7">
-        <h2 class="h3 fw-bold mb-2">Need a package (website + dashboard)?</h2>
+        <h2 class="h3 fw-bold mb-2">Want a website you can manage yourself?</h2>
         <p class="text-muted mb-0">
-          We can build you a public website plus an admin dashboard to manage services, projects, blog posts, and client messages.
+          We build your public website together with a simple dashboard, so you can update services, projects, blog posts and customer enquiries yourself, without calling a developer.
         </p>
       </div>
       <div class="col-lg-5">
         <div class="cta p-4">
-          <div class="fw-semibold mb-2">Quick request</div>
-          <div class="small text-muted mb-3">Tell us what you need and we’ll suggest the best package.</div>
+          <h3 class="h4 mb-2">Get a package recommendation</h3>
+          <div class="small text-muted mb-3">Tell us your goals and budget. We will suggest the package that fits, free of charge.</div>
           <a href="contact.php" class="btn btn-orange w-100 btn-lg">
-            Start Now <i class="bi bi-arrow-right ms-1"></i>
+            Get my recommendation <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>

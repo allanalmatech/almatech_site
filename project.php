@@ -102,9 +102,7 @@ require_once __DIR__ . '/includes/header.php';
 
     <div class="row g-4 align-items-center">
       <div class="col-lg-7">
-        <div class="badge-soft mb-3">
-          <i class="bi bi-briefcase-fill me-1"></i> <?= h((string)($project['category'] ?? 'Project')) ?>
-        </div>
+        <div class="eyebrow"><?= h((string)($project['category'] ?? 'Project')) ?></div>
 
         <h1 class="display-6 fw-bold mb-3"><?= h((string)$project['title']) ?></h1>
 
@@ -125,7 +123,7 @@ require_once __DIR__ . '/includes/header.php';
           <?php endif; ?>
 
           <a class="btn btn-orange btn-lg" href="contact.php?service=<?= urlencode((string)$project['title']) ?>">
-            Request Similar Project <i class="bi bi-arrow-right ms-1"></i>
+            Request Similar Project <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
           <a class="btn btn-outline-orange btn-lg" href="projects.php">
             <i class="bi bi-arrow-left me-1"></i> Back to Projects
@@ -143,7 +141,7 @@ require_once __DIR__ . '/includes/header.php';
 
       <div class="col-lg-5">
         <div class="hero-card p-4">
-          <div class="fw-semibold mb-2">Project Highlights</div>
+          <div class="fw-semibold mb-2">Project highlights</div>
           <ul class="list-unstyled m-0 small text-muted">
             <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Clean UI & responsive layout</li>
             <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Secure backend & structured code</li>
@@ -180,7 +178,7 @@ require_once __DIR__ . '/includes/header.php';
 
         <!-- Details -->
         <div class="service-card p-4">
-          <h2 class="h4 fw-bold mb-3">Project Details</h2>
+          <h2 class="h4 fw-bold mb-3">About this project</h2>
 
           <?php if (!empty($project['full_desc'])): ?>
             <div class="text-muted" style="line-height:1.75;">
@@ -212,10 +210,10 @@ require_once __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
         <div class="cta p-4">
-          <div class="fw-semibold mb-2">Want this exact setup?</div>
-          <div class="small text-muted mb-3">We can build your public website + admin dashboard to manage everything.</div>
+          <div class="fw-semibold mb-2">Want something like this?</div>
+          <div class="small text-muted mb-3">We can build a solution like this for your organisation, tailored to the way you work.</div>
           <a class="btn btn-orange w-100 btn-lg" href="contact.php?service=Website%20%2B%20Dashboard">
-            Get a Quote <i class="bi bi-arrow-right ms-1"></i>
+            Get a Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
 
           <div class="small text-muted mt-3">
@@ -383,71 +381,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
   
-  // Add mobile-specific CSS
-  function addMobileCSS() {
-    const mobileCSS = `
-      <style id="mobile-optimizations">
-        @media (max-width: 767px) {
-          .hero {
-            padding: 2rem 0 !important;
-          }
-          
-          .hero h1 {
-            font-size: 1.75rem !important;
-            margin-top: 1rem !important;
-          }
-          
-          .hero .lead {
-            font-size: 1rem !important;
-          }
-          
-          .service-card {
-            padding: 1rem !important;
-            margin-bottom: 1rem !important;
-          }
-          
-          .project-cover-img {
-            height: 200px !important;
-          }
-          
-          .chip {
-            font-size: 0.7rem !important;
-            padding: 4px 8px !important;
-          }
-          
-          .cta {
-            padding: 1rem !important;
-          }
-          
-          .section {
-            padding: 2rem 0 !important;
-          }
-        }
-        
-        @media (max-width: 480px) {
-          .hero h1 {
-            font-size: 1.5rem !important;
-          }
-          
-          .container {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
-          }
-        }
-      </style>
-    `;
-    
-    // Remove existing mobile CSS if present
-    const existingCSS = document.getElementById('mobile-optimizations');
-    if (existingCSS) existingCSS.remove();
-    
-    // Add new mobile CSS
-    document.head.insertAdjacentHTML('beforeend', mobileCSS);
-  }
-  
   // Initialize
   adjustLayoutForMobile();
-  addMobileCSS();
   
   // Listen for resize events
   let resizeTimer;
@@ -458,5 +393,4 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 250);
   });
 });
-</script>
 </script>

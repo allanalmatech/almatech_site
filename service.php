@@ -67,9 +67,7 @@ if (!$service) {
 
       <div class="row g-4 align-items-center">
         <div class="col-lg-7">
-          <div class="badge-soft mb-3">
-            <i class="bi bi-grid-1x2-fill me-1"></i> Service
-          </div>
+          <div class="eyebrow">Service</div>
 
           <h1 class="display-6 fw-bold mb-3"><?= h($title) ?></h1>
 
@@ -79,7 +77,7 @@ if (!$service) {
 
           <div class="d-flex flex-wrap gap-2">
             <a href="contact.php?service=<?= urlencode($title) ?>" class="btn btn-orange btn-lg">
-              Request Quote <i class="bi bi-arrow-right ms-1"></i>
+              Request Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
             <a href="<?= h($wa_link) ?>" target="_blank" rel="noopener" class="btn btn-outline-orange btn-lg">
               WhatsApp <i class="bi bi-whatsapp ms-1"></i>
@@ -111,7 +109,7 @@ if (!$service) {
       <div class="row g-4">
         <div class="col-lg-8">
           <div class="service-card">
-            <h2 class="h5 fw-bold mb-2">Service Details</h2>
+            <h2 class="h5 fw-bold mb-2">What you get</h2>
 
             <?php if (trim($desc) !== ''): ?>
               <div class="text-muted" style="line-height:1.8;">
@@ -143,12 +141,12 @@ if (!$service) {
               Tell us what you need and we’ll respond quickly with a clear quote and timeline.
             </p>
             <a href="contact.php?service=<?= urlencode($title) ?>" class="btn btn-orange w-100">
-              Request Quote <i class="bi bi-arrow-right ms-1"></i>
+              Request Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
 
           <div class="service-card mt-3">
-            <div class="fw-bold mb-2">Need a dashboard?</div>
+            <div class="fw-bold mb-2">Want to manage it yourself?</div>
             <p class="text-muted small mb-3">
               We can build a website + admin dashboard so you can manage services, projects, blog posts, and leads.
             </p>

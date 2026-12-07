@@ -7,11 +7,12 @@ $db = $GLOBALS['db'] ?? $mysqli ?? null;
 
 // Get company and contact settings
 $company_name = setting_get($db, 'company_name', 'Alma Tech Consults');
-$company_motto = setting_get($db, 'company_motto', 'ICT solutions, web development, branding, and digital growth services in Uganda.');
+$company_motto = setting_get($db, 'company_motto', 'Websites, custom systems and dependable IT support for growing businesses in Uganda and beyond.');
 $address = setting_get($db, 'company_address', 'Mbarara, Uganda');
 $email = setting_get($db, 'contact_email', 'info@almatechconsults.com');
 $phone = setting_get($db, 'contact_phone', '+256 XXX XXX XXX');
-$footer_note = setting_get($db, 'footer_note', 'Built with <span class="text-orange">❤</span> in Uganda.');
+$footer_note = setting_get($db, 'footer_note', 'Built with care in Mbarara, Uganda.');
+$footer_whatsapp = preg_replace('/\D+/', '', (string)setting_get($db, 'contact_whatsapp', ''));
 
 // Get social links
 $social = setting_get_json($db, 'social_links', [
@@ -24,133 +25,159 @@ $social = setting_get_json($db, 'social_links', [
 ]);
 ?>
 
+</main>
+
+<?php
+$social_icons = [
+  'facebook' => ['bi-facebook', 'Facebook'],
+  'twitter' => ['bi-twitter-x', 'X (Twitter)'],
+  'instagram' => ['bi-instagram', 'Instagram'],
+  'linkedin' => ['bi-linkedin', 'LinkedIn'],
+  'youtube' => ['bi-youtube', 'YouTube'],
+  'tiktok' => ['bi-tiktok', 'TikTok'],
+];
+$fbase = rtrim((string)BASE_URL, '/');
+?>
 <footer class="footer">
-  <div class="container py-5">
-    <div class="row g-4">
+  <div class="container pt-5 pb-4">
+    <div class="row g-5 pt-lg-4">
       <div class="col-lg-4">
-        <div class="fw-bold mb-2"><?= h($company_name) ?></div>
-        <p class="text-muted mb-3"><?= h($company_motto) ?></p>
-        <div class="d-flex gap-2">
-          <?php if (!empty($social['facebook'])): ?>
-            <?php 
-            $fb_url = $social['facebook'];
-            // Ensure URL has protocol
-            if (!preg_match('/^https?:\/\//', $fb_url)) {
-              $fb_url = 'https://' . $fb_url;
-            }
+        <div class="footer-brand mb-2"><?= h($company_name) ?></div>
+        <p class="mb-4"><?= h($company_motto) ?></p>
+        <div class="d-flex flex-wrap gap-2">
+          <?php foreach ($social_icons as $key => [$icon, $label]): ?>
+            <?php if (empty($social[$key])) continue;
+              $url = (string)$social[$key];
+              if (!preg_match('/^https?:\/\//', $url)) $url = 'https://' . $url;
             ?>
-            <a class="footer-link" href="<?= h($fb_url) ?>" target="_blank"><i class="bi bi-facebook"></i></a>
-          <?php endif; ?>
-          <?php if (!empty($social['twitter'])): ?>
-            <?php 
-            $twitter_url = $social['twitter'];
-            // Ensure URL has protocol
-            if (!preg_match('/^https?:\/\//', $twitter_url)) {
-              $twitter_url = 'https://' . $twitter_url;
-            }
-            ?>
-            <a class="footer-link" href="<?= h($twitter_url) ?>" target="_blank"><i class="bi bi-twitter-x"></i></a>
-          <?php endif; ?>
-          <?php if (!empty($social['instagram'])): ?>
-            <?php 
-            $instagram_url = $social['instagram'];
-            // Ensure URL has protocol
-            if (!preg_match('/^https?:\/\//', $instagram_url)) {
-              $instagram_url = 'https://' . $instagram_url;
-            }
-            ?>
-            <a class="footer-link" href="<?= h($instagram_url) ?>" target="_blank"><i class="bi bi-instagram"></i></a>
-          <?php endif; ?>
-          <?php if (!empty($social['linkedin'])): ?>
-            <?php 
-            $linkedin_url = $social['linkedin'];
-            // Ensure URL has protocol
-            if (!preg_match('/^https?:\/\//', $linkedin_url)) {
-              $linkedin_url = 'https://' . $linkedin_url;
-            }
-            ?>
-            <a class="footer-link" href="<?= h($linkedin_url) ?>" target="_blank"><i class="bi bi-linkedin"></i></a>
-          <?php endif; ?>
-          <?php if (!empty($social['youtube'])): ?>
-            <?php 
-            $youtube_url = $social['youtube'];
-            // Ensure URL has protocol
-            if (!preg_match('/^https?:\/\//', $youtube_url)) {
-              $youtube_url = 'https://' . $youtube_url;
-            }
-            ?>
-            <a class="footer-link" href="<?= h($youtube_url) ?>" target="_blank"><i class="bi bi-youtube"></i></a>
-          <?php endif; ?>
-          <?php if (!empty($social['tiktok'])): ?>
-            <?php 
-            $tiktok_url = $social['tiktok'];
-            // Ensure URL has protocol
-            if (!preg_match('/^https?:\/\//', $tiktok_url)) {
-              $tiktok_url = 'https://' . $tiktok_url;
-            }
-            ?>
-            <a class="footer-link" href="<?= h($tiktok_url) ?>" target="_blank"><i class="bi bi-tiktok"></i></a>
-          <?php endif; ?>
+            <a class="footer-link" href="<?= h($url) ?>" target="_blank" rel="noopener" aria-label="<?= h($company_name . ' on ' . $label) ?> (opens in a new tab)"><i class="bi <?= h($icon) ?>" aria-hidden="true"></i></a>
+          <?php endforeach; ?>
         </div>
       </div>
 
-      <div class="col-6 col-lg-2">
-        <div class="fw-semibold mb-2">Company</div>
-        <ul class="list-unstyled small m-0">
-          <li><a class="footer-a" href="about.php">About</a></li>
-          <li><a class="footer-a" href="projects.php">Projects</a></li>
-          <li><a class="footer-a" href="blog.php">Blog</a></li>
+      <nav class="col-6 col-lg-2" aria-label="Company">
+        <div class="footer-title">Company</div>
+        <ul class="list-unstyled m-0">
+          <li><a class="footer-a" href="<?= h($fbase) ?>/about.php">About us</a></li>
+          <li><a class="footer-a" href="<?= h($fbase) ?>/projects.php">Our work</a></li>
+          <li><a class="footer-a" href="<?= h($fbase) ?>/team.php">Team</a></li>
+          <li><a class="footer-a" href="<?= h($fbase) ?>/blog.php">Blog</a></li>
         </ul>
-      </div>
+      </nav>
 
-      <div class="col-6 col-lg-2">
-        <div class="fw-semibold mb-2">Services</div>
-        <ul class="list-unstyled small m-0">
-          <li><a class="footer-a" href="services.php">Web Design</a></li>
-          <li><a class="footer-a" href="services.php">Marketing</a></li>
-          <li><a class="footer-a" href="services.php">Branding</a></li>
-          <li><a class="footer-a" href="services.php">IT Support</a></li>
+      <nav class="col-6 col-lg-2" aria-label="Services">
+        <div class="footer-title">Services</div>
+        <ul class="list-unstyled m-0">
+          <li><a class="footer-a" href="<?= h($fbase) ?>/services.php">Website design</a></li>
+          <li><a class="footer-a" href="<?= h($fbase) ?>/services.php">Custom software</a></li>
+          <li><a class="footer-a" href="<?= h($fbase) ?>/services.php">Branding &amp; marketing</a></li>
+          <li><a class="footer-a" href="<?= h($fbase) ?>/services.php">IT support &amp; hosting</a></li>
         </ul>
-      </div>
+      </nav>
 
       <div class="col-lg-4">
-        <div class="fw-semibold mb-2">Contact</div>
-        <div class="small text-muted">
+        <div class="footer-title">Talk to a real person</div>
+        <ul class="list-unstyled footer-contact m-0">
           <?php if (!empty($address)): ?>
-            <div class="mb-1"><i class="bi bi-geo-alt me-1"></i> <?= h($address) ?></div>
+            <li class="d-flex gap-2"><i class="bi bi-geo-alt" aria-hidden="true"></i> <span><?= h($address) ?></span></li>
           <?php endif; ?>
           <?php if (!empty($email)): ?>
-            <div class="mb-1"><i class="bi bi-envelope me-1"></i> <?= h($email) ?></div>
+            <li class="d-flex gap-2"><i class="bi bi-envelope" aria-hidden="true"></i> <a class="footer-a" href="mailto:<?= h($email) ?>"><?= h($email) ?></a></li>
           <?php endif; ?>
           <?php if (!empty($phone)): ?>
-            <div class="mb-3"><i class="bi bi-telephone me-1"></i> <?= h($phone) ?></div>
+            <li class="d-flex gap-2"><i class="bi bi-telephone" aria-hidden="true"></i> <a class="footer-a" href="tel:<?= h(preg_replace('/[^\d+]/', '', (string)$phone)) ?>"><?= h($phone) ?></a></li>
           <?php endif; ?>
-          <a class="btn btn-orange w-100" href="contact.php"><i class="bi bi-chat-dots me-1"></i> Send a Message</a>
-        </div>
+        </ul>
+        <a class="btn btn-orange w-100 mt-3" href="<?= h($fbase) ?>/contact.php">Get a free consultation <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
 
     <hr class="my-4">
 
-    <div class="d-flex flex-column flex-md-row justify-content-between small text-muted gap-2">
-      <div>© <?= date('Y') ?> <?= h($company_name) ?>. All rights reserved.</div>
-      <div><?= $footer_note ?></div>
+    <div class="d-flex flex-column flex-md-row justify-content-between small gap-2">
+      <div>&copy; <?= date('Y') ?> <?= h($company_name) ?>. All rights reserved.</div>
+      <div class="d-flex flex-wrap gap-3 align-items-center">
+        <button type="button" class="btn-link-plain" data-bs-toggle="offcanvas" data-bs-target="#a11yPanel" aria-controls="a11yPanel">Accessibility options</button>
+        <span><?= $footer_note ?></span>
+      </div>
     </div>
   </div>
 </footer>
+
+<?php if (!empty($footer_whatsapp)): ?>
+  <a class="float-whatsapp" href="https://wa.me/<?= h($footer_whatsapp) ?>?text=<?= rawurlencode('Hello Alma Tech, I would like to talk about a project.') ?>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp (opens in a new tab)">
+    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  </a>
+<?php endif; ?>
+<button type="button" class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+<!-- Accessibility panel -->
+<div class="offcanvas offcanvas-end a11y-panel" tabindex="-1" id="a11yPanel" aria-labelledby="a11yPanelLabel">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title" id="a11yPanelLabel"><i class="bi bi-universal-access me-1" aria-hidden="true"></i> Accessibility</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close accessibility options"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p class="text-muted small">Make this site easier to read and use. Your choices are saved on this device.</p>
+
+    <div class="a11y-group" role="group" aria-labelledby="a11yTextLabel">
+      <div class="a11y-group-title" id="a11yTextLabel">Text size</div>
+      <div class="a11y-seg">
+        <button type="button" data-a11y-text="0" aria-pressed="true">A <span class="visually-hidden">default size</span></button>
+        <button type="button" data-a11y-text="1" aria-pressed="false" style="font-size:1.1em">A+ <span class="visually-hidden">larger</span></button>
+        <button type="button" data-a11y-text="2" aria-pressed="false" style="font-size:1.2em">A++ <span class="visually-hidden">largest</span></button>
+      </div>
+    </div>
+
+    <div class="a11y-group" role="group" aria-labelledby="a11yThemeLabel">
+      <div class="a11y-group-title" id="a11yThemeLabel">Colour theme</div>
+      <div class="a11y-seg" style="grid-template-columns:repeat(2,1fr)">
+        <button type="button" data-a11y-theme="light" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i> Light</button>
+        <button type="button" data-a11y-theme="dark" aria-pressed="false"><i class="bi bi-moon-stars" aria-hidden="true"></i> Dark</button>
+      </div>
+    </div>
+
+    <div class="a11y-group">
+      <div class="a11y-group-title">Reading and viewing</div>
+      <button type="button" class="a11y-toggle" data-a11y-toggle="contrast" aria-pressed="false">
+        <span class="ico"><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+        <span class="txt"><strong>High contrast</strong><span>Stronger colours and borders</span></span><span class="sw" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="a11y-toggle" data-a11y-toggle="readable" aria-pressed="false">
+        <span class="ico"><i class="bi bi-fonts" aria-hidden="true"></i></span>
+        <span class="txt"><strong>Readable font</strong><span>Clearer letters, helpful for dyslexia and low vision</span></span><span class="sw" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="a11y-toggle" data-a11y-toggle="spacing" aria-pressed="false">
+        <span class="ico"><i class="bi bi-text-paragraph" aria-hidden="true"></i></span>
+        <span class="txt"><strong>Text spacing</strong><span>More room between letters and lines</span></span><span class="sw" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="a11y-toggle" data-a11y-toggle="links" aria-pressed="false">
+        <span class="ico"><i class="bi bi-link-45deg" aria-hidden="true"></i></span>
+        <span class="txt"><strong>Highlight links</strong><span>Underline every link so it is easy to spot</span></span><span class="sw" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="a11y-toggle" data-a11y-toggle="no-motion" aria-pressed="false">
+        <span class="ico"><i class="bi bi-pause-circle" aria-hidden="true"></i></span>
+        <span class="txt"><strong>Stop animations</strong><span>Turn off movement and sliding effects</span></span><span class="sw" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <button type="button" class="btn btn-outline-secondary w-100" data-a11y-reset><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset all settings</button>
+    <p class="visually-hidden" aria-live="polite" id="a11yStatus"></p>
+  </div>
+</div>
 
 <!-- Product Share Modal -->
 <div class="modal fade" id="productShareModal" tabindex="-1" aria-labelledby="productShareModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bold" id="productShareModalLabel">Share Product</h5>
+        <h2 class="modal-title h5 fw-bold" id="productShareModalLabel">Share this product</h2>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <div class="mb-4">
           <label for="sharePreviewText" class="form-label text-muted small fw-semibold">Message Preview</label>
-          <div class="d-flex gap-3 align-items-start bg-light p-3 rounded border">
+          <div class="d-flex gap-3 align-items-start p-3 rounded border" style="background:var(--color-surface-2)">
             <img id="sharePreviewImage" src="" alt="Product" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; display: none;">
             <textarea id="sharePreviewText" class="form-control border-0 bg-transparent p-0" rows="8" readonly style="resize: none; box-shadow: none;"></textarea>
           </div>
@@ -172,33 +199,15 @@ $social = setting_get_json($db, 'social_links', [
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= rtrim((string)BASE_URL, '/') ?>/assets/js/stats-counter.js"></script>
+<script src="<?= h($fbase) ?>/assets/js/stats-counter.js?v=2"></script>
+<script src="<?= h($fbase) ?>/assets/js/main.js?v=2"></script>
 <script>
 function slideById(id, dir=1){
   const el = document.getElementById(id);
   if(!el) return;
-  el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.7), behavior:'smooth' });
+  const reduce = document.documentElement.classList.contains('a11y-no-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.7), behavior: reduce ? 'auto' : 'smooth' });
 }
-
-(function () {
-  const heroes = document.querySelectorAll('.hero-scroll-blur');
-  if (!heroes.length) return;
-
-  const maxBlur = 6;
-  const maxScroll = 320;
-
-  function updateHeroBlur() {
-    const y = window.scrollY || window.pageYOffset || 0;
-    const ratio = Math.min(y / maxScroll, 1);
-    const blurValue = (ratio * maxBlur).toFixed(2) + 'px';
-    heroes.forEach((hero) => {
-      hero.style.setProperty('--hero-scroll-blur', blurValue);
-    });
-  }
-
-  updateHeroBlur();
-  window.addEventListener('scroll', updateHeroBlur, { passive: true });
-})();
 </script>
 
 </body>
