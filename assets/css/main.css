@@ -991,3 +991,45 @@ a .service-card, a.service-card { cursor: pointer; }
 .topbar-tool { background: transparent; padding: 0; cursor: pointer; font-size: .95rem; }
 .topbar-tool:focus-visible { outline-color: #FFB585 !important; }
 .topbar-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, .16); margin: 0 .35rem; }
+
+/* ---------- Buttons and links on dark bands ----------
+   Photo heroes, night sections, the slider and the footer stay dark in the
+   light theme too, so anything that uses the light-theme ink must switch here. */
+:is(.hero-cover-blur, .shop-hero-cover, .section-night, .on-night, .home-slider-wrap, .footer, .topbar) {
+  --band-ink: #FFFFFF;
+  --band-line: rgba(255, 255, 255, .42);
+  --band-accent: #FF7A2E;
+  --band-accent-hover: #FF8F4F;
+}
+:is(.hero-cover-blur, .shop-hero-cover, .section-night, .on-night, .home-slider-wrap, .footer) :is(.btn-outline-orange, .btn-ghost, .btn-outline-secondary, .btn-filter) {
+  background: rgba(255, 255, 255, .06) !important;
+  border: 1.5px solid var(--band-line) !important;
+  color: var(--band-ink) !important;
+}
+:is(.hero-cover-blur, .shop-hero-cover, .section-night, .on-night, .home-slider-wrap, .footer) :is(.btn-outline-orange, .btn-ghost, .btn-outline-secondary, .btn-filter):hover {
+  background: rgba(255, 255, 255, .14) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+:is(.hero-cover-blur, .shop-hero-cover, .section-night, .on-night, .home-slider-wrap, .footer) :is(.btn-orange, .btn-primary) {
+  background: var(--band-accent) !important;
+  border-color: var(--band-accent) !important;
+  color: #0A0F18 !important;
+}
+:is(.hero-cover-blur, .shop-hero-cover, .section-night, .on-night, .home-slider-wrap, .footer) :is(.btn-orange, .btn-primary):hover {
+  background: var(--band-accent-hover) !important;
+  border-color: var(--band-accent-hover) !important;
+  color: #0A0F18 !important;
+}
+:is(.hero-cover-blur, .shop-hero-cover, .section-night, .on-night) a:not(.btn):not(.hero-card a) { color: #FFB585; }
+:is(.hero-cover-blur, .shop-hero-cover, .section-night, .on-night) a:not(.btn):not(.hero-card a):hover { color: #FFFFFF; }
+:is(.hero-cover-blur, .shop-hero-cover) .breadcrumb-item, :is(.hero-cover-blur, .shop-hero-cover) .breadcrumb-item.active,
+:is(.hero-cover-blur, .shop-hero-cover) .breadcrumb-item + .breadcrumb-item::before { color: var(--color-on-night-muted); }
+/* Cards inside dark bands are light surfaces again */
+:is(.hero-cover-blur, .shop-hero-cover) .hero-card :is(.btn-outline-orange, .btn-ghost, .btn-outline-secondary) {
+  background: transparent !important; border-color: var(--color-line) !important; color: var(--color-ink) !important;
+}
+/* High contrast mode: solid black and white */
+.a11y-contrast :is(.hero-cover-blur, .shop-hero-cover, .section-night, .on-night, .home-slider-wrap, .footer) :is(.btn-outline-orange, .btn-ghost, .btn-outline-secondary, .btn-filter) {
+  background: #000 !important; border: 2px solid #fff !important; color: #fff !important;
+}
