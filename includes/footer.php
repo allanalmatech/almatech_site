@@ -14,6 +14,13 @@ $phone = setting_get($db, 'contact_phone', '+256 XXX XXX XXX');
 $footer_note = setting_get($db, 'footer_note', 'Built with care in Mbarara, Uganda.');
 $footer_whatsapp = preg_replace('/\D+/', '', (string)setting_get($db, 'contact_whatsapp', ''));
 
+// Tawk.to live chat. Override from the settings table (keys tawk_property_id /
+// tawk_widget_id); set tawk_property_id to "off" to disable it.
+$tawk_property = trim((string)setting_get($db, 'tawk_property_id', '5d08d28453d10a56bd7aa2d5'));
+$tawk_widget = trim((string)setting_get($db, 'tawk_widget_id', 'default'));
+if (!preg_match('/^[a-f0-9]{24}$/i', $tawk_property)) $tawk_property = '';
+if (!preg_match('/^[a-z0-9]+$/i', $tawk_widget)) $tawk_widget = 'default';
+
 // Get social links
 $social = setting_get_json($db, 'social_links', [
   'facebook' => '',
@@ -105,11 +112,11 @@ $fbase = rtrim((string)BASE_URL, '/');
 </footer>
 
 <?php if (!empty($footer_whatsapp)): ?>
-  <a class="float-whatsapp" href="https://wa.me/<?= h($footer_whatsapp) ?>?text=<?= rawurlencode('Hello Alma Tech, I would like to talk about a project.') ?>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp (opens in a new tab)">
+  <a class="float-whatsapp<?= $tawk_property !== '' ? ' float-whatsapp-left' : '' ?>" href="https://wa.me/<?= h($footer_whatsapp) ?>?text=<?= rawurlencode('Hello Alma Tech, I would like to talk about a project.') ?>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp (opens in a new tab)">
     <i class="bi bi-whatsapp" aria-hidden="true"></i>
   </a>
 <?php endif; ?>
-<button type="button" class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+<button type="button" class="to-top<?= $tawk_property !== '' ? ' to-top-raised' : '' ?>" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
 
 <!-- Accessibility panel -->
 <div class="offcanvas offcanvas-end a11y-panel" tabindex="-1" id="a11yPanel" aria-labelledby="a11yPanelLabel">
@@ -200,7 +207,38 @@ $fbase = rtrim((string)BASE_URL, '/');
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="<?= h($fbase) ?>/assets/js/stats-counter.js?v=2"></script>
-<script src="<?= h($fbase) ?>/assets/js/main.js?v=2"></script>
+<script src="<?= h($fbase) ?>/assets/js/main.js?v=3"></script>
+<?php if ($tawk_property !== ''): ?>
+<!--Start of Tawk.to Script-->
+<script>
+var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+// Chat bubble sits bottom-right; the WhatsApp button moves bottom-left so they never overlap.
+Tawk_API.customStyle = {
+  zIndex: 1035,
+  visibility: {
+    desktop: { position: 'br', xOffset: 20, yOffset: 20 },
+    mobile: { position: 'br', xOffset: 14, yOffset: 14 }
+  }
+};
+Tawk_API.onLoad = function () {
+  // Keep the bubble out of the way while the accessibility panel is open
+  var panel = document.getElementById('a11yPanel');
+  if (panel && Tawk_API.hideWidget) {
+    panel.addEventListener('show.bs.offcanvas', function () { Tawk_API.hideWidget(); });
+    panel.addEventListener('hidden.bs.offcanvas', function () { Tawk_API.showWidget(); });
+  }
+};
+(function () {
+  var s1 = document.createElement('script'), s0 = document.getElementsByTagName('script')[0];
+  s1.async = true;
+  s1.src = 'https://embed.tawk.to/<?= h($tawk_property) ?>/<?= h($tawk_widget) ?>';
+  s1.charset = 'UTF-8';
+  s1.setAttribute('crossorigin', '*');
+  s0.parentNode.insertBefore(s1, s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<?php endif; ?>
 <script>
 function slideById(id, dir=1){
   const el = document.getElementById(id);
