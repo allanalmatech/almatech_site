@@ -986,3 +986,8 @@ a .service-card, a.service-card { cursor: pointer; }
   .float-whatsapp.float-whatsapp-left { left: 14px; right: auto; }
   .to-top.to-top-raised { bottom: 90px; right: 20px; }
 }
+
+/* Theme + accessibility buttons in the top bar (desktop); phones keep them beside the menu button */
+.topbar-tool { background: transparent; padding: 0; cursor: pointer; font-size: .95rem; }
+.topbar-tool:focus-visible { outline-color: #FFB585 !important; }
+.topbar-divider { width: 1px; height: 20px; background: rgba(255, 255, 255, .16); margin: 0 .35rem; }

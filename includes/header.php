@@ -269,7 +269,7 @@ if ($db instanceof mysqli) {
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/main.css?v=3">
+  <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/main.css?v=4">
   <?php if (($active ?? '') === 'shop'): ?>
     <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/shop.css?v=2">
   <?php endif; ?>
@@ -293,7 +293,14 @@ if ($db instanceof mysqli) {
       </button>
       <span class="topbar-meta"><i class="bi bi-clock" aria-hidden="true"></i> Support available 24/7</span>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="topbar-link topbar-tool theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Light / dark theme">
+        <i class="bi bi-moon-stars-fill" aria-hidden="true"></i><i class="bi bi-sun-fill" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="topbar-link topbar-tool" data-bs-toggle="offcanvas" data-bs-target="#a11yPanel" aria-controls="a11yPanel" aria-label="Accessibility options" title="Accessibility options">
+        <i class="bi bi-universal-access" aria-hidden="true"></i>
+      </button>
+      <span class="topbar-divider" aria-hidden="true"></span>
       <?php if (!empty($topbar_social['facebook'])): ?>
         <a href="<?= h(normalize_social_url($topbar_social['facebook'])) ?>" class="topbar-link" target="_blank" rel="noopener" aria-label="Alma Tech on Facebook (opens in a new tab)"><i class="bi bi-facebook" aria-hidden="true"></i></a>
       <?php endif; ?>
@@ -384,12 +391,6 @@ if ($db instanceof mysqli) {
       </ul>
 
       <div class="nav-tools ms-lg-3">
-        <button type="button" class="icon-btn theme-toggle d-none d-lg-inline-grid" data-theme-toggle aria-label="Switch to dark theme" title="Light / dark theme">
-          <i class="bi bi-moon-stars-fill" aria-hidden="true"></i><i class="bi bi-sun-fill" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="icon-btn d-none d-lg-inline-grid" data-bs-toggle="offcanvas" data-bs-target="#a11yPanel" aria-controls="a11yPanel" aria-label="Accessibility options" title="Accessibility options">
-          <i class="bi bi-universal-access" aria-hidden="true"></i>
-        </button>
         <?php if (!empty($visible_links['shop'] ?? false)): ?>
           <a href="<?= h($shop_href) ?>" class="btn btn-outline-orange" aria-label="Shop">
             <i class="bi bi-bag" aria-hidden="true"></i> Shop
