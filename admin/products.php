@@ -5,6 +5,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/csrf.php';
+require_once __DIR__ . '/../includes/bm_sync.php';
 require_once __DIR__ . '/../config.php';
 
 require_admin_login();
@@ -42,6 +43,21 @@ try {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_require_valid_request();
     $action = $_POST['action'] ?? '';
+
+    if ($action === 'sync_business_manager') {
+        try {
+            $syncStats = bm_sync_run();
+            set_flash('success', sprintf(
+                'Business Manager sync complete: %d created, %d updated, %d disabled.',
+                $syncStats['created'],
+                $syncStats['updated'],
+                $syncStats['disabled']
+            ));
+        } catch (Throwable $e) {
+            set_flash('danger', 'Business Manager sync failed: ' . $e->getMessage());
+        }
+        redirect_to(admin_url('products.php'));
+    }
 
     if ($action === 'save') {
         $id = (int)($_POST['id'] ?? 0);
@@ -363,6 +379,11 @@ $flash = get_flash();
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h4 class="mb-0">Products</h4>
     <div class="d-flex gap-2">
+        <form method="post" class="d-inline">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="sync_business_manager">
+            <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-arrow-repeat me-1"></i>Sync Business Manager</button>
+        </form>
         <a class="btn btn-outline-orange" href="<?= e(admin_url('product_ratings.php')) ?>"><i class="bi bi-star-half me-1"></i>Ratings & Views</a>
         <button class="btn btn-orange" data-bs-toggle="modal" data-bs-target="#productFormModal">
             <i class="bi bi-plus-circle me-1"></i><?= $editProduct ? 'Edit Product' : 'Add Product' ?>

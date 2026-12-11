@@ -11,6 +11,9 @@ CREATE TABLE IF NOT EXISTS categories (
 
 CREATE TABLE IF NOT EXISTS products (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    business_manager_id INT UNSIGNED NULL,
+    business_manager_sku VARCHAR(64) NULL,
+    business_manager_updated_at DATETIME NULL,
     category_id INT UNSIGNED NOT NULL,
     name VARCHAR(180) NOT NULL,
     slug VARCHAR(200) NOT NULL UNIQUE,
@@ -31,7 +34,8 @@ CREATE TABLE IF NOT EXISTS products (
     CONSTRAINT fk_products_category FOREIGN KEY (category_id) REFERENCES categories(id) ON UPDATE CASCADE ON DELETE RESTRICT,
     INDEX idx_products_category (category_id),
     INDEX idx_products_status (status),
-    INDEX idx_products_featured (featured)
+    INDEX idx_products_featured (featured),
+    INDEX idx_products_business_manager_id (business_manager_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS product_images (

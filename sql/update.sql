@@ -121,6 +121,14 @@ ALTER TABLE `products`
   ADD COLUMN IF NOT EXISTS `video_url` varchar(500) DEFAULT NULL AFTER `main_image`;
 
 ALTER TABLE `products`
+  ADD COLUMN IF NOT EXISTS `business_manager_id` int(10) UNSIGNED DEFAULT NULL AFTER `id`,
+  ADD COLUMN IF NOT EXISTS `business_manager_sku` varchar(64) DEFAULT NULL AFTER `business_manager_id`,
+  ADD COLUMN IF NOT EXISTS `business_manager_updated_at` datetime DEFAULT NULL AFTER `business_manager_sku`;
+
+ALTER TABLE `products`
+  ADD INDEX IF NOT EXISTS `idx_products_business_manager_id` (`business_manager_id`);
+
+ALTER TABLE `products`
   ADD COLUMN IF NOT EXISTS `rating_avg` decimal(3,2) NOT NULL DEFAULT 0.00 AFTER `video_url`,
   ADD COLUMN IF NOT EXISTS `rating_count` int(10) UNSIGNED NOT NULL DEFAULT 0 AFTER `rating_avg`,
   ADD COLUMN IF NOT EXISTS `views_count` int(10) UNSIGNED NOT NULL DEFAULT 0 AFTER `rating_count`;
