@@ -5,7 +5,7 @@ $page_title = "Services | Alma Tech Consults";
 $active = "services";
 
 // ✅ Load core first so header has DB + constants
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/gate.php';
 require_once __DIR__ . '/includes/helpers.php';

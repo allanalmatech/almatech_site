@@ -11,7 +11,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
 require_once __DIR__ . '/../includes/admin_sidebar.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 require_once __DIR__ . '/../../includes/db.php';
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../../config/config.php';
 
 csrf_init();
 

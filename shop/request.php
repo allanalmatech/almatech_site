@@ -4,7 +4,6 @@ declare(strict_types=1);
 $page_title = 'Request a Gadget | Alma Tech Consults';
 $active = 'shop';
 
-require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/helpers.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/gate.php';

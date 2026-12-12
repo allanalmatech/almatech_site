@@ -8,7 +8,7 @@ $page_subtitle = "Edit hero, services preview, stats and CTA";
 $active_admin = "home";
 
 // Load config first (BASE_URL etc.)
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../../config/config.php';
 
 require_once __DIR__ . '/../includes/admin_header.php';
 require_once __DIR__ . '/../includes/admin_sidebar.php';

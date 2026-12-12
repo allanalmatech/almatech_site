@@ -5,7 +5,7 @@ $page_title = "Alma Tech Consults | ICT, Web, Branding & Digital Growth";
 $active = "home";
 
 // Load config first (BASE_URL etc.)
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config/config.php';
 
 // Core includes
 require_once __DIR__ . '/includes/helpers.php';

@@ -3,3 +3,4 @@ projects/business_manager_v1.2
 projects/erp
 .env
 .env.local
+config.php

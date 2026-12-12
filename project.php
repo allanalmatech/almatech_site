@@ -4,7 +4,7 @@ declare(strict_types=1);
 $page_title = "Project | Alma Tech Consults";
 $active = "projects";
 
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/includes/db.php';
 
