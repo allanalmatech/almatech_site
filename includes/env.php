@@ -98,4 +98,15 @@ if (!function_exists('env_value')) {
   }
 }
 
+if (!function_exists('site_base_path')) {
+  function site_base_path(): string {
+    $base = defined('BASE_URL') ? (string)BASE_URL : (string)env_value('BASE_URL', '');
+    if (preg_match('#^https?://#i', $base) === 1) {
+      $base = (string)(parse_url($base, PHP_URL_PATH) ?: '');
+    }
+    $base = trim(str_replace('\\', '/', $base));
+    return $base === '/' ? '' : rtrim('/' . trim($base, '/'), '/');
+  }
+}
+
 env_load();

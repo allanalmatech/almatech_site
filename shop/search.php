@@ -61,7 +61,7 @@ if ($hasSearch) {
     $products = $stmt->fetchAll();
 }
 
-$BASE = rtrim((string)BASE_URL, '/');
+$BASE = site_base_path();
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'www.almatechconsults.com';
 $ORIGIN = $scheme . '://' . $host;

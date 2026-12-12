@@ -143,7 +143,7 @@ function bm_sync_run(): array
     $pdo = db();
     $page = 1;
     $limit = 100;
-    $stats = ['created' => 0, 'updated' => 0, 'disabled' => 0, 'pages' => 0];
+    $stats = ['created' => 0, 'updated' => 0, 'disabled' => 0, 'with_images' => 0, 'pages' => 0];
 
     do {
         $response = bm_sync_request($page, $limit);
@@ -162,6 +162,9 @@ function bm_sync_run(): array
             $active = !empty($item['is_active']) ? 1 : 0;
             $images = is_array($item['images'] ?? null) ? $item['images'] : [];
             $mainImage = trim((string)($images[0]['url'] ?? ''));
+            if ($mainImage !== '') {
+                $stats['with_images']++;
+            }
             $updatedAt = bm_sync_datetime(isset($item['updated_at']) ? (string)$item['updated_at'] : null);
 
             $stmt = $pdo->prepare('SELECT * FROM products WHERE business_manager_id = :bm_id LIMIT 1');

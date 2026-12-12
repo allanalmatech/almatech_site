@@ -15,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $uploadedShopHeroCover = null;
     $uploadedSearchHeroCover = null;
+    $uploadedPromoCovers = [];
 
     try {
         $whatsappNumber = preg_replace('/\D+/', '', (string)($_POST['whatsapp_number'] ?? ''));
@@ -58,6 +59,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $searchHeroCoverValue = 'uploads/shop/' . $uploadedSearchHeroCover;
         }
 
+        $existingPromos = json_decode(setting('shop_promos', '[]'), true);
+        $existingPromos = is_array($existingPromos) ? array_values($existingPromos) : [];
+        $promoSlides = [];
+        $promoImagesToRemove = [];
+        for ($promoIndex = 1; $promoIndex <= 3; $promoIndex++) {
+            $oldPromo = is_array($existingPromos[$promoIndex - 1] ?? null) ? $existingPromos[$promoIndex - 1] : [];
+            $oldPromoImage = trim((string)($oldPromo['image'] ?? ''));
+            $promoImage = $oldPromoImage;
+            $removePromoImage = isset($_POST['remove_promo_image_' . $promoIndex]);
+            if ($removePromoImage) {
+                $promoImage = '';
+            }
+
+            $uploadedPromo = validate_shop_hero_cover_upload($_FILES['promo_image_' . $promoIndex] ?? []);
+            if ($uploadedPromo !== null) {
+                $uploadedPromoCovers[] = $uploadedPromo;
+                $promoImage = 'uploads/shop/' . $uploadedPromo;
+            }
+
+            $promo = [
+                'eyebrow' => trim((string)($_POST['promo_eyebrow_' . $promoIndex] ?? '')),
+                'title' => trim((string)($_POST['promo_title_' . $promoIndex] ?? '')),
+                'text' => trim((string)($_POST['promo_text_' . $promoIndex] ?? '')),
+                'link_label' => trim((string)($_POST['promo_link_label_' . $promoIndex] ?? '')),
+                'link_url' => trim((string)($_POST['promo_link_url_' . $promoIndex] ?? '')),
+                'image' => $promoImage,
+            ];
+            if (implode('', $promo) !== '') {
+                $promoSlides[] = $promo;
+            }
+
+            if (($uploadedPromo !== null || $removePromoImage) && $oldPromoImage !== '') {
+                $promoImagesToRemove[] = $oldPromoImage;
+            }
+        }
+
         $toSave = [
             'whatsapp_number' => $whatsappNumber !== '' ? $whatsappNumber : '256772985659',
             'currency_label' => $currencyLabel !== '' ? $currencyLabel : 'UGX',
@@ -68,6 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'image_watermark_position' => $watermarkPosition,
             'shop_hero_cover' => $shopHeroCoverValue,
             'search_hero_cover' => $searchHeroCoverValue,
+            'shop_promos' => json_encode($promoSlides, JSON_UNESCAPED_SLASHES),
         ];
 
         if (settings_uses_legacy_columns()) {
@@ -90,6 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($uploadedSearchHeroCover !== null || $removeSearchHeroCover) {
             remove_shop_hero_cover_file($existingSearchHeroCover);
         }
+        foreach ($promoImagesToRemove as $promoImageToRemove) {
+            remove_shop_hero_cover_file($promoImageToRemove);
+        }
 
         refresh_settings_cache();
         set_flash('success', 'Settings updated successfully.');
@@ -99,6 +140,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($uploadedSearchHeroCover !== null) {
             remove_shop_hero_cover_file('uploads/shop/' . $uploadedSearchHeroCover);
+        }
+        foreach ($uploadedPromoCovers as $uploadedPromoCover) {
+            remove_shop_hero_cover_file('uploads/shop/' . $uploadedPromoCover);
         }
         set_flash('danger', $e->getMessage());
     }
@@ -117,6 +161,8 @@ $current = [
     'shop_hero_cover' => setting('shop_hero_cover', ''),
     'search_hero_cover' => setting('search_hero_cover', ''),
 ];
+$current['shop_promos'] = json_decode(setting('shop_promos', '[]'), true);
+$current['shop_promos'] = is_array($current['shop_promos']) ? array_values($current['shop_promos']) : [];
 
 $shopHeroCoverPreview = shop_hero_cover_url($current['shop_hero_cover']);
 $searchHeroCoverPreview = shop_hero_cover_url($current['search_hero_cover']);
@@ -243,6 +289,44 @@ $flash = get_flash();
                     <label class="form-check-label" for="removeSearchHeroCover">Remove current search hero cover</label>
                 </div>
             <?php endif; ?>
+        </div>
+
+        <div class="col-12">
+            <div class="border rounded p-3 bg-light-subtle">
+                <div class="fw-semibold mb-1">Shop Promotional Slider</div>
+                <div class="form-text mb-3">Design up to three promotional banners. Upload an image or use the text-only layout. Leave a slide empty to hide it.</div>
+                <div class="row g-3">
+                    <?php for ($promoIndex = 1; $promoIndex <= 3; $promoIndex++):
+                        $promo = is_array($current['shop_promos'][$promoIndex - 1] ?? null) ? $current['shop_promos'][$promoIndex - 1] : [];
+                        $promoImagePreview = shop_hero_cover_url((string)($promo['image'] ?? ''));
+                    ?>
+                        <div class="col-lg-4">
+                            <div class="border rounded p-3 h-100 bg-body">
+                                <div class="small fw-semibold mb-2">Banner <?= $promoIndex ?></div>
+                                <label class="form-label small">Eyebrow</label>
+                                <input type="text" class="form-control form-control-sm mb-2" name="promo_eyebrow_<?= $promoIndex ?>" value="<?= e((string)($promo['eyebrow'] ?? '')) ?>" maxlength="80" placeholder="New arrivals">
+                                <label class="form-label small">Title</label>
+                                <input type="text" class="form-control form-control-sm mb-2" name="promo_title_<?= $promoIndex ?>" value="<?= e((string)($promo['title'] ?? '')) ?>" maxlength="140" placeholder="Upgrade your setup">
+                                <label class="form-label small">Text</label>
+                                <textarea class="form-control form-control-sm mb-2" name="promo_text_<?= $promoIndex ?>" rows="2" maxlength="240" placeholder="Shop practical tech at a fair price."><?= e((string)($promo['text'] ?? '')) ?></textarea>
+                                <label class="form-label small">Button label</label>
+                                <input type="text" class="form-control form-control-sm mb-2" name="promo_link_label_<?= $promoIndex ?>" value="<?= e((string)($promo['link_label'] ?? '')) ?>" maxlength="40" placeholder="Shop now">
+                                <label class="form-label small">Button URL</label>
+                                <input type="text" class="form-control form-control-sm mb-2" name="promo_link_url_<?= $promoIndex ?>" value="<?= e((string)($promo['link_url'] ?? '')) ?>" maxlength="500" placeholder="/shop/">
+                                <label class="form-label small">Banner image</label>
+                                <input type="file" class="form-control form-control-sm" name="promo_image_<?= $promoIndex ?>" accept="image/jpeg,image/png,image/webp">
+                                <?php if ($promoImagePreview): ?>
+                                    <img class="mt-2 w-100 rounded" src="<?= e($promoImagePreview) ?>" alt="Banner <?= $promoIndex ?> preview" style="aspect-ratio: 16 / 7; object-fit: cover;">
+                                    <div class="form-check mt-2">
+                                        <input class="form-check-input" type="checkbox" name="remove_promo_image_<?= $promoIndex ?>" id="removePromoImage<?= $promoIndex ?>">
+                                        <label class="form-check-label small" for="removePromoImage<?= $promoIndex ?>">Remove image</label>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    <?php endfor; ?>
+                </div>
+            </div>
         </div>
 
         <div class="col-12">

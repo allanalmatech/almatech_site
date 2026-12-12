@@ -48,10 +48,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $syncStats = bm_sync_run();
             set_flash('success', sprintf(
-                'Business Manager sync complete: %d created, %d updated, %d disabled.',
+                'Business Manager sync complete: %d created, %d updated, %d disabled, %d products with images.',
                 $syncStats['created'],
                 $syncStats['updated'],
-                $syncStats['disabled']
+                $syncStats['disabled'],
+                $syncStats['with_images']
             ));
         } catch (Throwable $e) {
             set_flash('danger', 'Business Manager sync failed: ' . $e->getMessage());
@@ -445,7 +446,7 @@ $flash = get_flash();
                 <tr>
                     <td>
                         <div class="d-flex align-items-center gap-2">
-                            <img src="<?= e(app_url('uploads/products/' . $product['main_image'])) ?>" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px;">
+                            <img src="<?= e(product_image_url((string)$product['main_image'])) ?>" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px;">
                             <div>
                                 <div class="fw-semibold"><?= e($product['name']) ?></div>
                                 <div class="small text-muted">/shop/product/<?= e($product['slug']) ?></div>
@@ -598,7 +599,7 @@ $flash = get_flash();
                                 <div class="d-flex flex-wrap gap-2" data-gallery-remove-list>
                                     <?php foreach ($editGallery as $img): ?>
                                         <div class="position-relative border rounded p-2" style="width:96px;" data-gallery-item>
-                                            <img src="<?= e(app_url('uploads/products/' . $img['image_path'])) ?>" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;display:block;margin:0 auto;">
+                                            <img src="<?= e(product_image_url((string)$img['image_path'])) ?>" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;display:block;margin:0 auto;">
                                             <button
                                                 type="button"
                                                 class="btn btn-danger btn-sm rounded-circle position-absolute d-inline-flex align-items-center justify-content-center"

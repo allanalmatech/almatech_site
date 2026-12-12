@@ -12,7 +12,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/csrf.php';
 
-$BASE = rtrim((string)BASE_URL, '/');
+$BASE = site_base_path();
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'www.almatechconsults.com';
 $ORIGIN = $scheme . '://' . $host;

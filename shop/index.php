@@ -25,46 +25,110 @@ if (!$showOutOfStock) {
 $featuredSql .= ' ORDER BY p.created_at DESC LIMIT 12';
 
 $products = db()->query($featuredSql)->fetchAll();
-$BASE = rtrim((string)BASE_URL, '/');
+$BASE = site_base_path();
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'www.almatechconsults.com';
 $ORIGIN = $scheme . '://' . $host;
 $shopHeroCover = shop_hero_cover_url(setting('shop_hero_cover', ''));
+$promoSlides = json_decode(setting('shop_promos', '[]'), true);
+$promoSlides = is_array($promoSlides) ? array_values(array_filter($promoSlides, 'is_array')) : [];
+if (!$promoSlides) {
+    $promoSlides = [
+        ['eyebrow' => 'Alma Tech Shop', 'title' => 'Tech that fits your everyday life', 'text' => 'Browse practical gadgets, accessories, and home tech, then order directly on WhatsApp.', 'link_label' => 'Explore products', 'link_url' => '/shop/', 'image' => ''],
+        ['eyebrow' => 'Need something specific?', 'title' => 'Tell us what you are looking for', 'text' => 'Cannot see it in the catalogue? Send a request and our team will help you source it.', 'link_label' => 'Request a gadget', 'link_url' => '/shop/request', 'image' => ''],
+    ];
+}
+$promoLink = static function (string $url) use ($BASE): string {
+    $url = trim($url);
+    if ($url === '') return $BASE . '/shop/';
+    if (preg_match('#^https?://#i', $url) === 1) return $url;
+    return $BASE . '/' . ltrim($url, '/');
+};
+$categoryPreview = array_slice($categories, 0, 8);
+$saleProducts = array_values(array_filter($products, static function (array $product): bool {
+    return !empty($product['discount_price']) && (float)$product['discount_price'] < (float)$product['price'];
+}));
+$saleCount = count($saleProducts);
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<section class="hero<?= $shopHeroCover ? ' shop-hero-cover hero-scroll-blur' : '' ?>"<?= $shopHeroCover ? ' style="--shop-hero-cover:url(\'' . h($shopHeroCover) . '\');"' : '' ?>>
-  <div class="container py-5">
-    <div class="row g-4 align-items-center">
-      <div class="col-lg-8">
-        <div class="badge-soft mb-3"><i class="bi bi-bag-fill me-1"></i> Shop Catalog</div>
-        <h1 class="display-6 fw-bold mb-3">Discover products and order on WhatsApp.</h1>
-        <p class="lead text-muted mb-0">Browse featured items by category and send your order instantly.</p>
+<section class="shop-market-hero<?= $shopHeroCover ? ' shop-hero-cover hero-scroll-blur' : '' ?>"<?= $shopHeroCover ? ' style="--shop-hero-cover:url(\'' . h($shopHeroCover) . '\');"' : '' ?>>
+  <div class="container py-4 py-lg-5">
+    <div class="shop-market-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <div class="badge-soft mb-2"><i class="bi bi-bag-fill me-1"></i> Alma Tech Shop</div>
+        <h1 class="display-6 fw-bold mb-2">Find your next useful upgrade.</h1>
+        <p class="mb-0 text-muted">Browse the catalogue, compare prices, and order with a quick WhatsApp message.</p>
       </div>
-      <div class="col-lg-4 shop-hero-glass-col d-none d-lg-block">
-        <div class="hero-card p-4">
-          <div class="fw-semibold mb-2 text-orange">Need help choosing?</div>
-          <p class="text-muted small mb-3">Message our team and we will guide you to the right product.</p>
-          <a href="<?= h($BASE) ?>/shop/search" class="btn btn-orange w-100 btn-lg shop-search-glass-btn"><i class="bi bi-search me-1"></i>Search Products</a>
+      <a class="btn btn-orange" href="<?= h($BASE) ?>/shop/search"><i class="bi bi-search me-1"></i>Search products</a>
+    </div>
+
+    <div class="row g-3 align-items-stretch">
+      <div class="col-lg-8">
+        <div id="shopPromoCarousel" class="carousel slide shop-promo-carousel h-100" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <?php foreach ($promoSlides as $promoIndex => $_promo): ?>
+              <button type="button" data-bs-target="#shopPromoCarousel" data-bs-slide-to="<?= $promoIndex ?>" class="<?= $promoIndex === 0 ? 'active' : '' ?>" aria-current="<?= $promoIndex === 0 ? 'true' : 'false' ?>" aria-label="Banner <?= $promoIndex + 1 ?>"></button>
+            <?php endforeach; ?>
+          </div>
+          <div class="carousel-inner h-100">
+            <?php foreach ($promoSlides as $promoIndex => $promo):
+                $promoImage = shop_hero_cover_url((string)($promo['image'] ?? ''));
+                $promoStyle = $promoImage ? ' style="--promo-image:url(\'' . h($promoImage) . '\');"' : '';
+            ?>
+              <div class="carousel-item h-100 <?= $promoIndex === 0 ? 'active' : '' ?> shop-promo-slide<?= $promoImage ? ' has-image' : '' ?>"<?= $promoStyle ?>
+                <div class="shop-promo-content">
+                  <?php if (!empty($promo['eyebrow'])): ?><div class="shop-promo-eyebrow"><?= h((string)$promo['eyebrow']) ?></div><?php endif; ?>
+                  <h2><?= h((string)($promo['title'] ?? 'Shop smarter')) ?></h2>
+                  <?php if (!empty($promo['text'])): ?><p><?= h((string)$promo['text']) ?></p><?php endif; ?>
+                  <?php if (!empty($promo['link_label'])): ?><a class="btn btn-light" href="<?= h($promoLink((string)($promo['link_url'] ?? ''))) ?>"><?= h((string)$promo['link_label']) ?><i class="bi bi-arrow-right ms-2"></i></a><?php endif; ?>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <?php if (count($promoSlides) > 1): ?>
+            <button class="carousel-control-prev" type="button" data-bs-target="#shopPromoCarousel" data-bs-slide="prev" aria-label="Previous banner"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#shopPromoCarousel" data-bs-slide="next" aria-label="Next banner"><span class="carousel-control-next-icon"></span></button>
+          <?php endif; ?>
         </div>
+      </div>
+      <div class="col-lg-4">
+        <aside class="shop-category-panel h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Shop by category</h2>
+            <a href="#categories" class="small text-orange">View all</a>
+          </div>
+          <div class="shop-category-list">
+            <?php foreach ($categoryPreview as $category): ?>
+              <a href="<?= h($BASE) ?>/shop/category/<?= rawurlencode((string)$category['slug']) ?>"><span><?= h((string)$category['name']) ?></span><i class="bi bi-chevron-right"></i></a>
+            <?php endforeach; ?>
+          </div>
+          <a class="btn btn-outline-orange w-100 mt-3" href="<?= h($BASE) ?>/shop/request"><i class="bi bi-plus-circle me-1"></i>Request a gadget</a>
+        </aside>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section shop-page-section">
+<section class="section shop-page-section" id="categories">
   <div class="container shop-page-container">
-    <div class="d-flex flex-wrap gap-2 mb-4">
-      <a class="btn btn-filter" href="<?= h($BASE) ?>/shop/">All</a>
+    <div class="shop-section-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+      <div><div class="shop-kicker">Browse the catalogue</div><h2 class="h3 mb-0">Popular picks</h2></div>
+      <a class="btn btn-sm btn-outline-orange" href="<?= h($BASE) ?>/shop/search">Advanced search</a>
+    </div>
+    <div class="shop-category-chips mb-4">
+      <a class="shop-category-chip active" href="<?= h($BASE) ?>/shop/">All products</a>
       <?php foreach ($categories as $category): ?>
-        <a class="btn btn-filter" href="<?= h($BASE) ?>/shop/category/<?= rawurlencode((string)$category['slug']) ?>"><?= h((string)$category['name']) ?></a>
+        <a class="shop-category-chip" href="<?= h($BASE) ?>/shop/category/<?= rawurlencode((string)$category['slug']) ?>"><?= h((string)$category['name']) ?></a>
       <?php endforeach; ?>
-      <a class="btn btn-outline-orange" href="<?= h($BASE) ?>/shop/search">Advanced Search</a>
-      <a class="btn btn-orange" href="<?= h($BASE) ?>/shop/request"><i class="bi bi-plus-circle me-1"></i>Request a Gadget</a>
     </div>
 
-    <div class="row g-3 g-lg-4">
+    <?php if ($saleCount > 0): ?>
+      <div class="shop-deal-strip mb-4"><i class="bi bi-lightning-charge-fill"></i><span><strong>Deals worth a look</strong> <?= $saleCount ?> featured item<?= $saleCount === 1 ? '' : 's' ?> currently on sale.</span><a href="#products">See deals</a></div>
+    <?php endif; ?>
+
+    <div class="row g-3 g-lg-4" id="products">
       <?php if (!$products): ?>
         <div class="col-12">
           <div class="service-card p-4 text-center">
@@ -75,26 +139,26 @@ require_once __DIR__ . '/../includes/header.php';
       <?php endif; ?>
 
       <?php foreach ($products as $product): ?>
-        <div class="col-md-6 col-lg-4">
-          <div class="project-card h-100 d-flex flex-column">
-            <div class="project-cover">
+        <div class="col-6 col-md-4 col-xl-3">
+          <article class="shop-product-card h-100 d-flex flex-column">
+            <a class="shop-product-media" href="<?= h($BASE) ?>/shop/product/<?= rawurlencode((string)$product['slug']) ?>">
               <img src="<?= h(product_image_url((string)$product['main_image'])) ?>" alt="<?= h((string)$product['name']) ?>" loading="lazy" decoding="async">
-              <span class="project-badge"><?= h((string)$product['category_name']) ?></span>
-            </div>
+              <span class="shop-product-category"><?= h((string)$product['category_name']) ?></span>
+            </a>
 
-            <div class="project-body d-flex flex-column flex-grow-1 p-3">
-              <h3 class="h5 fw-bold mb-2"><?= h((string)$product['name']) ?></h3>
-              <p class="text-muted mb-3"><?= h((string)$product['short_description']) ?></p>
+            <div class="shop-product-body d-flex flex-column flex-grow-1 p-3">
+              <h3 class="shop-product-name"><a href="<?= h($BASE) ?>/shop/product/<?= rawurlencode((string)$product['slug']) ?>"><?= h((string)$product['name']) ?></a></h3>
+              <p class="shop-product-description"><?= h((string)$product['short_description']) ?></p>
 
-              <div class="mb-3">
-                <div class="fw-semibold"><?= h(format_currency((float)$product['price'])) ?></div>
+              <div class="shop-product-price mb-3">
+                <div class="fw-bold"><?= h(format_currency((float)($product['discount_price'] ?: $product['price']))) ?></div>
                 <?php if (!empty($product['discount_price'])): ?>
-                  <div class="small text-success">Sale: <?= h(format_currency((float)$product['discount_price'])) ?></div>
+                  <div class="shop-product-old-price"><?= h(format_currency((float)$product['price'])) ?></div>
                 <?php endif; ?>
               </div>
 
               <div class="d-flex gap-2 mt-auto">
-                <a class="btn btn-outline-orange flex-fill" href="<?= h($BASE) ?>/shop/product/<?= rawurlencode((string)$product['slug']) ?>"><i class="bi bi-eye me-1"></i>View</a>
+                <a class="btn btn-outline-orange flex-fill" href="<?= h($BASE) ?>/shop/product/<?= rawurlencode((string)$product['slug']) ?>">View</a>
                 <button
                   type="button"
                   class="btn btn-whatsapp flex-fill"
@@ -104,7 +168,7 @@ require_once __DIR__ . '/../includes/header.php';
                   data-price-label="<?= h(format_currency((float)$product['price'])) ?>"
                   data-discount-label="<?= !empty($product['discount_price']) ? h(format_currency((float)$product['discount_price'])) : '' ?>"
                   data-product-link="<?= h($ORIGIN . $BASE . '/shop/product/' . rawurlencode((string)($product['slug'] ?? ''))) ?>"
-                ><i class="bi bi-whatsapp me-1"></i>Order</button>
+                ><i class="bi bi-whatsapp"></i><span class="d-none d-sm-inline ms-1">Order</span></button>
                 <button
                   type="button"
                   class="btn btn-share-icon"
@@ -118,7 +182,7 @@ require_once __DIR__ . '/../includes/header.php';
                 ><i class="bi bi-share-fill"></i></button>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       <?php endforeach; ?>
     </div>

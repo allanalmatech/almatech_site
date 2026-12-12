@@ -295,7 +295,7 @@ $viewsCount = (int)($product['views_count'] ?? 0);
 $ratingCount = (int)($product['rating_count'] ?? 0);
 $ratingAverage = (float)($product['rating_avg'] ?? 0);
 $roundedRating = (int)round($ratingAverage);
-$BASE = rtrim((string)BASE_URL, '/');
+$BASE = site_base_path();
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'www.almatechconsults.com';
 $ORIGIN = $scheme . '://' . $host;

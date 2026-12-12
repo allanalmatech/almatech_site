@@ -63,7 +63,7 @@ if (!defined('BASE_URL')) {
 
         $baseUrl = '/' . trim((string)$baseUrl, '/');
     }
-    define('BASE_URL', rtrim($baseUrl, '/') . '/');
+    define('BASE_URL', rtrim($baseUrl, '/'));
 }
 if (!defined('ADMIN_URL')) {
     define('ADMIN_URL', rtrim((string)env_value('ADMIN_URL', rtrim((string)BASE_URL, '/') . '/admin/'), '/') . '/');
@@ -138,7 +138,7 @@ function db(): PDO
 
 function app_url(string $path = ''): string
 {
-    return rtrim((string)BASE_URL, '/') . '/' . ltrim($path, '/');
+    return site_base_path() . '/' . ltrim($path, '/');
 }
 
 function admin_url(string $path = ''): string

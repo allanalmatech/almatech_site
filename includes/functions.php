@@ -293,7 +293,8 @@ function apply_text_watermark_to_image(string $imagePath, string $mime)
 
 function remove_product_image_file($filename)
 {
-    if (!$filename) {
+    $filename = trim((string)$filename);
+    if ($filename === '' || preg_match('#^(?:https?:)?//#i', $filename) === 1) {
         return;
     }
     $path = UPLOAD_PRODUCTS_PATH . basename($filename);
@@ -312,6 +313,9 @@ function product_image_url($storedValue): string
 
     if (preg_match('#^https?://#i', $value)) {
         return $value;
+    }
+    if (strpos($value, '//') === 0) {
+        return 'https:' . $value;
     }
 
     $normalized = str_replace('\\', '/', ltrim($value, '/'));

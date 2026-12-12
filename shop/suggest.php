@@ -33,7 +33,7 @@ $stmt->bindValue(':q_short', $like);
 $stmt->execute();
 
 $items = [];
-$base = rtrim((string)BASE_URL, '/');
+$base = site_base_path();
 while ($row = $stmt->fetch()) {
     $price = isset($row['discount_price']) && $row['discount_price'] !== null
         ? (float)$row['discount_price']
