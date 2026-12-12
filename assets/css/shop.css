@@ -25,10 +25,57 @@
 }
 
 .shop-promo-slide {
-    display: flex;
     align-items: center;
     background: linear-gradient(120deg, #ff7a18 0%, #f04438 58%, #bc1f55 100%);
     color: #fff;
+}
+
+.shop-promo-slide.active,
+.shop-promo-slide.carousel-item-next,
+.shop-promo-slide.carousel-item-prev {
+    display: flex;
+}
+
+.shop-market-container {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(12px, 2vw, 32px);
+}
+
+.shop-market-products {
+    padding-block: 24px 40px;
+}
+
+.shop-promo-slide {
+    min-height: 360px;
+}
+
+.shop-promo-carousel .carousel-control-prev,
+.shop-promo-carousel .carousel-control-next {
+    width: 40px;
+}
+
+.shop-product-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+    gap: 6px;
+}
+
+.shop-product-actions .btn {
+    min-width: 0;
+    padding-inline: 6px;
+}
+
+@media (max-width: 575.98px) {
+    .shop-product-actions {
+        grid-template-columns: minmax(0, 1fr) 44px;
+    }
+    .shop-product-actions > a {
+        grid-column: 1 / -1;
+    }
+    .shop-promo-content {
+        padding-inline: 44px !important;
+    }
 }
 
 .shop-promo-slide.has-image {
@@ -179,7 +226,7 @@
 .shop-product-media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform .35s ease;
 }
 

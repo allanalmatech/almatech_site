@@ -271,7 +271,7 @@ if ($db instanceof mysqli) {
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/main.css?v=5">
   <?php if (($active ?? '') === 'shop'): ?>
-    <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/shop.css?v=2">
+    <link rel="stylesheet" href="<?= rtrim((string)BASE_URL, '/') ?>/assets/css/shop.css?v=4">
   <?php endif; ?>
   <?php if ($recaptcha_site_key !== ''): ?>
     <script src="https://www.google.com/recaptcha/api.js?render=<?= h($recaptcha_site_key) ?>"></script>

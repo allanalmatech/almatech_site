@@ -53,7 +53,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="shop-market-hero<?= $shopHeroCover ? ' shop-hero-cover hero-scroll-blur' : '' ?>"<?= $shopHeroCover ? ' style="--shop-hero-cover:url(\'' . h($shopHeroCover) . '\');"' : '' ?>>
-  <div class="container py-4 py-lg-5">
+  <div class="container-fluid shop-market-container py-4">
     <div class="shop-market-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
       <div>
         <div class="badge-soft mb-2"><i class="bi bi-bag-fill me-1"></i> Alma Tech Shop</div>
@@ -65,7 +65,7 @@ require_once __DIR__ . '/../includes/header.php';
 
     <div class="row g-3 align-items-stretch">
       <div class="col-lg-8">
-        <div id="shopPromoCarousel" class="carousel slide shop-promo-carousel h-100" data-bs-ride="carousel">
+        <div id="shopPromoCarousel" class="carousel slide shop-promo-carousel h-100" data-bs-interval="false">
           <div class="carousel-indicators">
             <?php foreach ($promoSlides as $promoIndex => $_promo): ?>
               <button type="button" data-bs-target="#shopPromoCarousel" data-bs-slide-to="<?= $promoIndex ?>" class="<?= $promoIndex === 0 ? 'active' : '' ?>" aria-current="<?= $promoIndex === 0 ? 'true' : 'false' ?>" aria-label="Banner <?= $promoIndex + 1 ?>"></button>
@@ -76,7 +76,7 @@ require_once __DIR__ . '/../includes/header.php';
                 $promoImage = shop_hero_cover_url((string)($promo['image'] ?? ''));
                 $promoStyle = $promoImage ? ' style="--promo-image:url(\'' . h($promoImage) . '\');"' : '';
             ?>
-              <div class="carousel-item h-100 <?= $promoIndex === 0 ? 'active' : '' ?> shop-promo-slide<?= $promoImage ? ' has-image' : '' ?>"<?= $promoStyle ?>
+              <div class="carousel-item h-100 <?= $promoIndex === 0 ? 'active' : '' ?> shop-promo-slide<?= $promoImage ? ' has-image' : '' ?>"<?= $promoStyle ?>>
                 <div class="shop-promo-content">
                   <?php if (!empty($promo['eyebrow'])): ?><div class="shop-promo-eyebrow"><?= h((string)$promo['eyebrow']) ?></div><?php endif; ?>
                   <h2><?= h((string)($promo['title'] ?? 'Shop smarter')) ?></h2>
@@ -110,8 +110,8 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 </section>
 
-<section class="section shop-page-section" id="categories">
-  <div class="container shop-page-container">
+<section class="section shop-page-section shop-market-products" id="categories">
+  <div class="container-fluid shop-market-container">
     <div class="shop-section-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
       <div><div class="shop-kicker">Browse the catalogue</div><h2 class="h3 mb-0">Popular picks</h2></div>
       <a class="btn btn-sm btn-outline-orange" href="<?= h($BASE) ?>/shop/search">Advanced search</a>
@@ -156,7 +156,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php endif; ?>
               </div>
 
-              <div class="d-flex gap-2 mt-auto">
+              <div class="shop-product-actions mt-auto">
                 <a class="btn btn-outline-orange flex-fill" href="<?= h($BASE) ?>/shop/product/<?= rawurlencode((string)$product['slug']) ?>">View</a>
                 <button
                   type="button"
