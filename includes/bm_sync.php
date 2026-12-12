@@ -162,6 +162,8 @@ function bm_sync_run(): array
             $active = !empty($item['is_active']) ? 1 : 0;
             $images = is_array($item['images'] ?? null) ? $item['images'] : [];
             $mainImage = trim((string)($images[0]['url'] ?? ''));
+            $description = trim((string)($item['description'] ?? ''));
+            $shortDescription = function_exists('mb_substr') ? mb_substr($description, 0, 255) : substr($description, 0, 255);
             if ($mainImage !== '') {
                 $stats['with_images']++;
             }
@@ -199,6 +201,13 @@ function bm_sync_run(): array
                     $sql .= ', main_image = :main_image';
                     $params[':main_image'] = $mainImage;
                 }
+                // Business Manager supplies a fallback only when the Shop has no copy yet.
+                if ($description !== '') {
+                    $sql .= ', description = CASE WHEN TRIM(COALESCE(description, \'\')) = \'\' THEN :description ELSE description END';
+                    $sql .= ', short_description = CASE WHEN TRIM(COALESCE(short_description, \'\')) = \'\' THEN :short_description ELSE short_description END';
+                    $params[':description'] = $description;
+                    $params[':short_description'] = $shortDescription;
+                }
                 $sql .= ', updated_at = NOW() WHERE id = :id';
                 $pdo->prepare($sql)->execute($params);
                 bm_sync_images($productId, $images);
@@ -208,8 +217,6 @@ function bm_sync_run(): array
             }
 
             $slug = make_unique_slug('products', slugify($name));
-            $description = trim((string)($item['description'] ?? ''));
-            $short = function_exists('mb_substr') ? mb_substr($description, 0, 255) : substr($description, 0, 255);
             $mainImage = $mainImage !== '' ? $mainImage : 'placeholder.svg';
             $stmt = $pdo->prepare('INSERT INTO products (category_id, business_manager_id, business_manager_sku, business_manager_updated_at, name, slug, short_description, description, price, discount_price, stock_qty, status, featured, main_image, created_at, updated_at) VALUES (:category_id, :bm_id, :sku, :bm_updated, :name, :slug, :short_description, :description, :price, NULL, :stock_qty, :status, 0, :main_image, NOW(), NOW())');
             $stmt->execute([
@@ -219,7 +226,7 @@ function bm_sync_run(): array
                 ':bm_updated' => $updatedAt,
                 ':name' => $name,
                 ':slug' => $slug,
-                ':short_description' => $short,
+                ':short_description' => $shortDescription,
                 ':description' => $description,
                 ':price' => (float)($item['price']['retail'] ?? 0),
                 ':stock_qty' => $stockQty,
