@@ -244,6 +244,13 @@
 .admin-main .table thead th { color: var(--color-ink-muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
 
 /* Admin login */
+.admin-login-page { min-height: 100vh; display: grid; place-items: center; padding: clamp(18px, 5vw, 56px); }
+.admin-login-simple { width: min(100%, 500px); padding: clamp(28px, 6vw, 54px); border: 1px solid rgba(255,255,255,.82); border-radius: 24px; background: rgba(255,255,255,.82); box-shadow: var(--shadow-3); }
+.admin-login-brand { display: flex; align-items: center; gap: 16px; margin-bottom: 34px; }
+.admin-login-brand h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.04em; }
+.admin-login-brand p { margin: 5px 0 0; color: var(--color-ink-muted); }
+.admin-login-brand .admin-eyebrow { margin: 0 0 7px; }
+.admin-login-simple .admin-auth-back { margin-top: 24px; }
 .admin-auth-shell { min-height: 100vh; display: grid; place-items: center; padding: clamp(18px, 5vw, 56px); }
 .admin-auth-card { position: relative; isolation: isolate; width: min(100%, 980px); display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border: 1px solid rgba(255,255,255,.78); border-radius: 28px; background: rgba(255,255,255,.72); box-shadow: var(--shadow-3); }
 .admin-auth-card > * { position: relative; z-index: 1; visibility: visible; opacity: 1; }
