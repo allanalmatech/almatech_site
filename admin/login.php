@@ -40,7 +40,7 @@ $flash = get_flash();
 </head>
 <body class="admin-shell admin-auth-shell">
     <main class="admin-auth-card">
-      <section class="admin-auth-aside">
+      <div class="admin-auth-aside">
         <a class="admin-auth-mark" href="<?= h(rtrim((string)BASE_URL, '/')) ?>/" aria-label="Back to website">A</a>
         <div class="admin-auth-kicker"><i class="bi bi-shield-check"></i> Secure workspace</div>
         <h1>Welcome back.</h1>
@@ -49,8 +49,8 @@ $flash = get_flash();
           <span><i class="bi bi-check2-circle"></i> Content and shop management</span>
           <span><i class="bi bi-check2-circle"></i> Clear, role-aware access</span>
         </div>
-      </section>
-      <section class="admin-auth-form">
+      </div>
+      <div class="admin-auth-form">
         <div class="admin-auth-heading">
           <div>
             <div class="admin-eyebrow">Alma Tech Consults</div>
@@ -79,7 +79,7 @@ $flash = get_flash();
             <button class="btn btn-primary w-100 admin-auth-submit" type="submit"><i class="bi bi-box-arrow-in-right"></i> Sign in</button>
         </form>
         <div class="admin-auth-back"><a href="<?= h(rtrim((string)BASE_URL, '/')) ?>/"><i class="bi bi-arrow-left"></i> Back to website</a></div>
-      </section>
+      </div>
     </main>
     <script>
       document.getElementById('toggleAdminPassword')?.addEventListener('click', function () {
