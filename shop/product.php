@@ -303,8 +303,8 @@ $meta_description = trim((string)($product['short_description'] ?? ''));
 if ($meta_description === '') {
     $meta_description = trim(strip_tags((string)($product['description'] ?? '')));
 }
-if (strlen($meta_description) > 180) {
-    $meta_description = substr($meta_description, 0, 177) . '...';
+if ($meta_description === '') {
+    $meta_description = 'Explore ' . $product['name'] . ' at Alma Tech Shop in Uganda. Check the price and product details, ask our team for advice and order on WhatsApp.';
 }
 $meta_image = $primaryImageUrl;
 if (!preg_match('#^https?://#i', $meta_image)) {

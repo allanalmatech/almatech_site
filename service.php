@@ -4,7 +4,7 @@ declare(strict_types=1);
 $page_title = "Service | Alma Tech Consults";
 $active = "services";
 
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/db.php';
 
 function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
@@ -23,7 +23,13 @@ if ($slug !== '') {
 
 if (!$service) {
   http_response_code(404);
+} else {
+  $page_title = (string)$service['title'] . ' in Uganda | Alma Tech Consults';
+  $meta_description = trim((string)($service['short_desc'] ?? ''));
+  if ($meta_description === '') $meta_description = (string)($service['description'] ?? '');
+  if (trim($meta_description) === '') $meta_description = 'Get help with ' . $service['title'] . ' from Alma Tech Consults in Mbarara, Uganda. Discuss your goals and request a quote for your business.';
 }
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <?php if (!$service): ?>

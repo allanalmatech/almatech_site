@@ -5,9 +5,9 @@ $page_title = "Team Member | Alma Tech Consults";
 $active = "about";
 
 require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/gate.php';
-require_once __DIR__ . '/includes/header.php';
 
 if (!function_exists('h')) {
   function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
@@ -21,6 +21,7 @@ $BASE = rtrim((string)($GLOBALS['BASE_URL'] ?? (defined('BASE_URL') ? BASE_URL :
 
 if ($slug === '' || !($db instanceof mysqli)) {
   http_response_code(404);
+  require_once __DIR__ . '/includes/header.php';
   echo '<div class="container py-5"><h1>Profile not found</h1></div>';
   require_once __DIR__ . '/includes/footer.php';
   exit;
@@ -41,6 +42,7 @@ $stmt->close();
 
 if (!$m) {
   http_response_code(404);
+  require_once __DIR__ . '/includes/header.php';
   echo '<div class="container py-5"><h1>Profile not found</h1></div>';
   require_once __DIR__ . '/includes/footer.php';
   exit;
@@ -48,6 +50,11 @@ if (!$m) {
 
 // Correct path: main uploads folder
 $img = !empty($m['photo']) ? (rtrim((string)$BASE, '/') . "/uploads/team/" . rawurlencode((string)$m['photo'])) : '';
+$page_title = $m['name'] . ' | ' . $m['role'] . ' | Alma Tech Consults';
+$meta_description = trim((string)($m['short_desc'] ?? ''));
+if ($meta_description === '') $meta_description = 'Meet ' . $m['name'] . ', ' . $m['role'] . ' at Alma Tech Consults. Discover their skills and talk to our team about your next technology project.';
+$meta_image = $img;
+require_once __DIR__ . '/includes/header.php';
 
 // Skills can be CSV or JSON - support both
 $skills = [];

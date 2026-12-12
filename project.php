@@ -83,6 +83,9 @@ $image_url = $cover !== '' ? ($BASE . '/' . ltrim($cover, '/')) : '';
 
 // Update title after we have project
 $page_title = (string)$project['title'] . ' | Alma Tech Consults';
+$meta_description = trim((string)($project['short_desc'] ?? ''));
+if ($meta_description === '') $meta_description = 'Explore ' . $project['title'] . ', a project by Alma Tech Consults. Get ideas for your business and talk to our team about building your own solution.';
+$meta_image = $image_url;
 
 require_once __DIR__ . '/includes/header.php';
 ?>

@@ -92,11 +92,11 @@ if (!$page) {
 $title   = (string)($page['title'] ?? '');
 $content = (string)($page['content'] ?? '');
 
-$page_title = !empty($page['meta_title']) ? h((string)$page['meta_title']) : h($title);
+$page_title = !empty($page['meta_title']) ? (string)$page['meta_title'] : $title . ' | Alma Tech Consults';
 
 $page_description = !empty($page['meta_description'])
-  ? h((string)$page['meta_description'])
-  : strip_tags(mb_substr($content, 0, 160));
+  ? (string)$page['meta_description']
+  : $content;
 
 // --------------------------
 // Layout defaults + decode

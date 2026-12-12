@@ -122,7 +122,16 @@ if ($canonical_url_value !== '' && !preg_match('#^https?://#i', $canonical_url_v
   $canonical_url_value = $origin . '/' . ltrim($canonical_url_value, '/');
 }
 
-$meta_description_value = trim((string)($meta_description ?? 'Professional digital services from Alma Tech Consults.'));
+require_once __DIR__ . '/seo.php';
+$seoScript = str_replace('\\', '/', (string)($_SERVER['SCRIPT_FILENAME'] ?? ''));
+$seoRoute = (basename(dirname($seoScript)) === 'shop' ? 'shop/' : '') . basename($seoScript);
+$seoDefaults = seo_page_defaults($seoRoute);
+// Keep detail-page and administrator-written titles; enrich landing-page titles.
+if (in_array($seoRoute, ['index.php', 'about.php', 'services.php', 'projects.php', 'blog.php', 'contact.php', 'testimonials.php', 'shop/index.php', 'shop/search.php', 'shop/request.php'], true)) {
+  $page_title = $seoDefaults['title'];
+}
+$meta_description_value = seo_snippet((string)($meta_description ?? $page_description ?? ''));
+if ($meta_description_value === '') $meta_description_value = seo_snippet($seoDefaults['description']);
 $meta_image_value = trim((string)($meta_image ?? $logo_url));
 if ($meta_image_value !== '' && !preg_match('#^https?://#i', $meta_image_value)) {
   $meta_image_value = $origin . '/' . ltrim($meta_image_value, '/');
@@ -245,7 +254,8 @@ if ($db instanceof mysqli) {
     })();
   </script>
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="<?= h($meta_type ?? 'website') ?>">
+  <meta property="og:site_name" content="Alma Tech Consults">
   <meta property="og:title" content="<?= h($page_title) ?>">
   <meta property="og:description" content="<?= h($meta_description_value) ?>">
   <meta property="og:url" content="<?= h($canonical_url_value) ?>">

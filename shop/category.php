@@ -66,6 +66,7 @@ if ($categoryHeroCover === '') {
     $categoryHeroCover = shop_hero_cover_url(setting('shop_hero_cover', '')) ?? '';
 }
 $page_title = (string)$category['name'] . ' | Shop | Alma Tech Consults';
+$meta_description = 'Shop ' . $category['name'] . ' at Alma Tech Shop in Uganda. Compare prices and product details, find the right item for your needs and order on WhatsApp.';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 

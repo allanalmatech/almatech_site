@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $page_title = "Post | Alma Tech Consults";
 $active = "blog";
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/config/config.php';
 
 function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
@@ -116,7 +116,13 @@ foreach ($posts as $p) {
 
 if (!$post) {
   http_response_code(404);
+} else {
+  $page_title = $post['title'] . ' | Alma Tech Consults';
+  $meta_description = (string)$post['excerpt'];
+  $meta_type = 'article';
+  $meta_image = app_url((string)$post['cover']);
 }
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <?php if (!$post): ?>
