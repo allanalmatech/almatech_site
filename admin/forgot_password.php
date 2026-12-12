@@ -36,8 +36,8 @@ $flash = get_flash();
     </div>
     <?php if ($flash): ?><div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div><?php endif; ?>
     <div class="admin-reset-note"><i class="bi bi-shield-lock"></i><span>Ask an administrator to update your password from the admin user management screen.</span></div>
-    <a class="btn btn-primary w-100 admin-auth-submit" href="<?= h(ADMIN_URL . 'login.php') ?>"><i class="bi bi-arrow-left"></i> Back to sign in</a>
-    <div class="admin-auth-back"><a href="<?= h(rtrim((string)BASE_URL, '/')) ?>/"><i class="bi bi-house"></i> Back to website</a></div>
+    <a class="btn btn-primary w-100 admin-auth-submit" href="<?= e(ADMIN_URL . 'login.php') ?>"><i class="bi bi-arrow-left"></i> Back to sign in</a>
+    <div class="admin-auth-back"><a href="<?= e(rtrim((string)BASE_URL, '/')) ?>/"><i class="bi bi-house"></i> Back to website</a></div>
   </main>
 </body>
 </html>

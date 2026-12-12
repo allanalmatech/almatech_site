@@ -41,7 +41,7 @@ $flash = get_flash();
 <body class="admin-shell admin-login-page">
   <main class="admin-login-simple">
     <div class="admin-login-brand">
-      <a class="admin-auth-mark" href="<?= h(rtrim((string)BASE_URL, '/')) ?>/" aria-label="Back to website">A</a>
+      <a class="admin-auth-mark" href="<?= e(rtrim((string)BASE_URL, '/')) ?>/" aria-label="Back to website">A</a>
       <div>
         <div class="admin-eyebrow">Alma Tech Consults</div>
         <h1>Admin sign in</h1>
@@ -74,13 +74,13 @@ $flash = get_flash();
 
       <div class="d-flex justify-content-between align-items-center mb-4 gap-2">
         <label class="form-check small mb-0"><input class="form-check-input" type="checkbox" name="remember" value="1"><span class="form-check-label">Remember me</span></label>
-        <a class="admin-forgot-link" href="<?= h(ADMIN_URL . 'forgot_password.php') ?>">Forgot password?</a>
+        <a class="admin-forgot-link" href="<?= e(ADMIN_URL . 'forgot_password.php') ?>">Forgot password?</a>
       </div>
 
       <button class="btn btn-primary w-100 admin-auth-submit" type="submit"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Sign in</button>
     </form>
 
-    <div class="admin-auth-back"><a href="<?= h(rtrim((string)BASE_URL, '/')) ?>/"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to website</a></div>
+    <div class="admin-auth-back"><a href="<?= e(rtrim((string)BASE_URL, '/')) ?>/"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to website</a></div>
   </main>
 
   <script>
