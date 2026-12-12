@@ -10,13 +10,29 @@ if (is_logged_in()) {
     redirect_to(admin_url('dashboard.php'));
 }
 
+$identityCookie = 'ALMA_ADMIN_IDENTITY';
+$rememberedIdentity = $_COOKIE[$identityCookie] ?? '';
+if (!is_string($rememberedIdentity) || strlen($rememberedIdentity) > 760) {
+    $rememberedIdentity = '';
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_require_valid_request();
 
     $identity = trim((string)($_POST['identity'] ?? ''));
     $password = (string)($_POST['password'] ?? '');
 
-    if (admin_login_attempt($identity, $password, !empty($_POST['remember']))) {
+    $remember = ($_POST['remember'] ?? null) === '1';
+    if (admin_login_attempt($identity, $password, $remember)) {
+        if ($remember || $rememberedIdentity !== '') {
+            setcookie($identityCookie, $remember ? $identity : '', [
+                'expires' => $remember ? time() + ADMIN_REMEMBER_DAYS * 86400 : time() - 3600,
+                'path' => admin_url('login.php'),
+                'secure' => auth_remember_secure(),
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
+        }
         set_flash('success', 'Welcome back.');
         redirect_to(admin_url('dashboard.php'));
     }
@@ -59,7 +75,7 @@ $flash = get_flash();
         <label class="form-label" for="identity">Username or Email</label>
         <div class="admin-input-icon">
           <i class="bi bi-person" aria-hidden="true"></i>
-          <input id="identity" type="text" name="identity" class="form-control" autocomplete="username" required>
+          <input id="identity" type="text" name="identity" class="form-control" autocomplete="username" value="<?= e($rememberedIdentity) ?>" required>
         </div>
       </div>
 
@@ -73,7 +89,7 @@ $flash = get_flash();
       </div>
 
       <div class="d-flex justify-content-between align-items-center mb-4 gap-2">
-        <label class="form-check small mb-0"><input class="form-check-input" type="checkbox" name="remember" value="1"><span class="form-check-label">Remember me</span></label>
+        <label class="form-check small mb-0"><input class="form-check-input" type="checkbox" name="remember" value="1"<?= $rememberedIdentity !== '' ? ' checked' : '' ?>><span class="form-check-label">Remember me</span></label>
         <a class="admin-forgot-link" href="<?= e(ADMIN_URL . 'forgot_password.php') ?>">Forgot password?</a>
       </div>
 

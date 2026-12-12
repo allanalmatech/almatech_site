@@ -59,8 +59,7 @@ function auth_remember_table_ready(): bool
 
 function auth_remember_cookie_path(): string
 {
-    $base = trim((string)BASE_URL, '/');
-    return $base === '' ? '/' : '/' . $base . '/';
+    return site_base_path() . '/';
 }
 
 function auth_remember_secure(): bool
