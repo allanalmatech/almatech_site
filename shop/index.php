@@ -9,6 +9,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/gate.php';
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/shop_promos.php';
 
 $showOutOfStock = setting('show_out_of_stock', '1') === '1';
 
@@ -29,14 +30,7 @@ $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' :
 $host = $_SERVER['HTTP_HOST'] ?? 'www.almatechconsults.com';
 $ORIGIN = $scheme . '://' . $host;
 $shopHeroCover = shop_hero_cover_url(setting('shop_hero_cover', ''));
-$promoSlides = json_decode(setting('shop_promos', '[]'), true);
-$promoSlides = is_array($promoSlides) ? array_values(array_filter($promoSlides, 'is_array')) : [];
-if (!$promoSlides) {
-    $promoSlides = [
-        ['eyebrow' => 'Alma Tech Shop', 'title' => 'Tech that fits your everyday life', 'text' => 'Browse practical gadgets, accessories, and home tech, then order directly on WhatsApp.', 'link_label' => 'Explore products', 'link_url' => '/shop/', 'image' => ''],
-        ['eyebrow' => 'Need something specific?', 'title' => 'Tell us what you are looking for', 'text' => 'Cannot see it in the catalogue? Send a request and our team will help you source it.', 'link_label' => 'Request a gadget', 'link_url' => '/shop/request', 'image' => ''],
-    ];
-}
+$promoSlides = shop_promotion_slides();
 $promoLink = static function (string $url) use ($BASE): string {
     $url = trim($url);
     if ($url === '') return $BASE . '/shop/';
