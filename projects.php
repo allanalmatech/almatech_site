@@ -132,12 +132,11 @@ if ($db instanceof mysqli && function_exists('setting_get')) {
           // safe join for image + project url
           $image_url = $BASE ? (rtrim((string)$BASE, '/') . '/' . ltrim($cover, '/')) : ltrim($cover, '/');
 
-          // Use external URL if available, otherwise use internal project page
-          if (!empty($p['project_url'])) {
-            $project_url = (string)$p['project_url'];
-          } else {
-            $project_url = $BASE ? ($BASE . '/projects/' . rawurlencode((string)$p['slug'])) : ('projects/' . rawurlencode((string)$p['slug']));
-          }
+          $liveUrl = (string)($p['project_url'] ?? '');
+          $liveHost = strtolower((string)parse_url($liveUrl, PHP_URL_HOST));
+          $isEkoFm = $p['slug'] === 'eko-fm' || in_array($liveHost, ['ekoradio.fm', 'www.ekoradio.fm'], true);
+          $detailUrl = $BASE . '/projects/' . rawurlencode((string)$p['slug']);
+          $project_url = $isEkoFm || $liveUrl === '' ? $detailUrl : $liveUrl;
         ?>
         <div class="col-md-6 col-lg-4 project-item" data-category="<?= h($cat) ?>">
           <div class="project-card h-100 d-flex flex-column">

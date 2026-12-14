@@ -9,6 +9,8 @@ require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/includes/db.php';
 
 $db = $GLOBALS['db'] ?? $mysqli ?? null;
+$BASE = defined('BASE_URL') ? rtrim((string)BASE_URL, '/') : '';
+$projectsUrl = $BASE . '/projects';
 
 // Get slug from URL
 $slug = trim((string)($_GET['slug'] ?? ''));
@@ -22,7 +24,7 @@ if (!$slug) {
       <div class="service-card p-4">
         <h1 class="h3 fw-bold mb-2">Project not found</h1>
         <p class="text-muted mb-3">No project slug was provided.</p>
-        <a class="btn btn-orange" href="projects.php"><i class="bi bi-arrow-left me-1"></i> Back to Projects</a>
+        <a class="btn btn-orange" href="<?= h($projectsUrl) ?>"><i class="bi bi-arrow-left me-1"></i> Back to Projects</a>
       </div>
     </div>
   </section>
@@ -60,7 +62,7 @@ if (!$project) {
       <div class="service-card p-4">
         <h1 class="h3 fw-bold mb-2">Project not found</h1>
         <p class="text-muted mb-3">This project does not exist or is not published.</p>
-        <a class="btn btn-orange" href="projects.php"><i class="bi bi-arrow-left me-1"></i> Back to Projects</a>
+        <a class="btn btn-orange" href="<?= h($projectsUrl) ?>"><i class="bi bi-arrow-left me-1"></i> Back to Projects</a>
       </div>
     </div>
   </section>
@@ -77,9 +79,15 @@ if (!empty($project['tech_stack'])) {
 }
 
 // URLs
-$BASE = defined('BASE_URL') ? rtrim((string)BASE_URL, '/') : '';
 $cover = trim((string)($project['cover_image'] ?? ''));
 $image_url = $cover !== '' ? ($BASE . '/' . ltrim($cover, '/')) : '';
+$project_url = trim((string)($project['project_url'] ?? ''));
+$liveHost = strtolower((string)parse_url($project_url, PHP_URL_HOST));
+$isEkoFm = $project['slug'] === 'eko-fm' || in_array($liveHost, ['ekoradio.fm', 'www.ekoradio.fm'], true);
+$contactUrl = $BASE . '/contact?service=' . rawurlencode((string)$project['title']);
+$highlights = $isEkoFm
+  ? ['Listen to EKO FM live online', 'Explore radio shows and programme schedules', 'Read local news and find upcoming events', 'Contact the station about advertising and partnerships']
+  : ['Clean UI & responsive layout', 'Secure backend & structured code', 'Performance & SEO-ready pages', 'Support & maintenance available'];
 
 // Update title after we have project
 $page_title = (string)$project['title'] . ' | Alma Tech Consults';
@@ -96,9 +104,9 @@ require_once __DIR__ . '/includes/header.php';
 
     <!-- Breadcrumb -->
     <div class="mb-3 small text-muted">
-      <a class="text-decoration-none" href="index.php">Home</a>
+      <a class="text-decoration-none" href="<?= h($BASE . '/') ?>">Home</a>
       <span class="mx-2">/</span>
-      <a class="text-decoration-none" href="projects.php">Projects</a>
+      <a class="text-decoration-none" href="<?= h($projectsUrl) ?>">Projects</a>
       <span class="mx-2">/</span>
       <span class="text-orange fw-semibold"><?= h((string)$project['title']) ?></span>
     </div>
@@ -116,19 +124,16 @@ require_once __DIR__ . '/includes/header.php';
         <?php endif; ?>
 
         <div class="d-flex flex-wrap gap-2">
-          <?php
-          // Use external URL if available, otherwise no "View Project" button
-          $project_url = !empty($project['project_url']) ? (string)$project['project_url'] : null;
-          if ($project_url): ?>
+          <?php if (preg_match('~^https?://~i', $project_url) && $liveHost !== ''): ?>
             <a class="btn btn-orange btn-lg" href="<?= h($project_url) ?>" target="_blank" rel="noopener">
-              <i class="bi bi-box-arrow-up-right me-1"></i> View Project
+              <i class="bi bi-box-arrow-up-right me-1"></i> Visit live website
             </a>
           <?php endif; ?>
 
-          <a class="btn btn-orange btn-lg" href="contact.php?service=<?= urlencode((string)$project['title']) ?>">
+          <a class="btn btn-orange btn-lg" href="<?= h($contactUrl) ?>">
             Request Similar Project <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
-          <a class="btn btn-outline-orange btn-lg" href="projects.php">
+          <a class="btn btn-outline-orange btn-lg" href="<?= h($projectsUrl) ?>">
             <i class="bi bi-arrow-left me-1"></i> Back to Projects
           </a>
         </div>
@@ -146,10 +151,9 @@ require_once __DIR__ . '/includes/header.php';
         <div class="hero-card p-4">
           <div class="fw-semibold mb-2">Project highlights</div>
           <ul class="list-unstyled m-0 small text-muted">
-            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Clean UI & responsive layout</li>
-            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Secure backend & structured code</li>
-            <li class="mb-2"><i class="bi bi-check-circle text-orange me-2"></i> Performance & SEO-ready pages</li>
-            <li class="mb-0"><i class="bi bi-check-circle text-orange me-2"></i> Support & maintenance available</li>
+            <?php foreach ($highlights as $highlight): ?>
+              <li class="mb-2"><i class="bi bi-check-circle text-orange me-2" aria-hidden="true"></i> <?= h($highlight) ?></li>
+            <?php endforeach; ?>
           </ul>
         </div>
       </div>
@@ -215,7 +219,7 @@ require_once __DIR__ . '/includes/header.php';
         <div class="cta p-4">
           <div class="fw-semibold mb-2">Want something like this?</div>
           <div class="small text-muted mb-3">We can build a solution like this for your organisation, tailored to the way you work.</div>
-          <a class="btn btn-orange w-100 btn-lg" href="contact.php?service=Website%20%2B%20Dashboard">
+          <a class="btn btn-orange w-100 btn-lg" href="<?= h($contactUrl) ?>">
             Get a Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
 

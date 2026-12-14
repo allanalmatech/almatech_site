@@ -11,6 +11,7 @@ SELECT
     'completed',
     0,
     'assets/img/portfolio-eko-fm.svg'
+FROM DUAL
 WHERE NOT EXISTS (
     SELECT 1 FROM `projects`
     WHERE `slug` = 'eko-fm'
