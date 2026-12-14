@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101c2c"/>
+      <stop offset="1" stop-color="#214145"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <g fill="none" stroke="#fbbf76" stroke-width="8" stroke-linecap="round">
+    <path d="M753 200a99 99 0 0 1 0 140m-140-140a99 99 0 0 0 0 140" opacity=".6"/>
+    <path d="M780 172a139 139 0 0 1 0 196m-194-196a139 139 0 0 0 0 196" opacity=".35"/>
+    <path d="M723 229a58 58 0 0 1 0 82m-80-82a58 58 0 0 0 0 82"/>
+  </g>
+  <circle cx="683" cy="270" r="14" fill="#fbbf76"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="96" y="213" font-size="23" font-weight="700" letter-spacing="5" fill="#fbbf76">KARAMOJA RADIO</text>
+    <text x="91" y="311" font-size="104" font-weight="800" fill="#fff">EKO FM</text>
+    <text x="99" y="366" font-size="36" fill="#e0ebe9">91.2 · Kotido, Uganda</text>
+  </g>
+</svg>
