@@ -79,6 +79,7 @@ require_once __DIR__ . '/../../config/config.php';
       <a class="admin-link <?= (($active_admin ?? '') === 'projects') ? 'active' : '' ?>" href="<?= h(ADMIN_URL . 'projects/list.php') ?>"><i class="bi bi-briefcase"></i><span>Projects</span></a>
       <a class="admin-link <?= (($active_admin ?? '') === 'posts') ? 'active' : '' ?>" href="<?= h(ADMIN_URL . 'posts/list.php') ?>"><i class="bi bi-journal-text"></i><span>Blog Posts</span></a>
       <a class="admin-link <?= (($active_admin ?? '') === 'pages') ? 'active' : '' ?>" href="<?= h(ADMIN_URL . 'pages/index.php') ?>"><i class="bi bi-file-text"></i><span>Pages</span></a>
+      <a class="admin-link <?= (($active_admin ?? '') === 'privacy_policy') ? 'active' : '' ?>" href="<?= h(ADMIN_URL . 'pages/privacy-policy.php') ?>"><i class="bi bi-shield-lock"></i><span>Privacy Policy</span></a>
       <a class="admin-link <?= (($active_admin ?? '') === 'team') ? 'active' : '' ?>" href="<?= h(ADMIN_URL . 'team/list.php') ?>"><i class="bi bi-people"></i><span>Team</span></a>
       <a class="admin-link <?= (($active_admin ?? '') === 'testimonials') ? 'active' : '' ?>" href="<?= h(ADMIN_URL . 'testimonials/list.php') ?>"><i class="bi bi-chat-quote"></i><span>Testimonials</span></a>
       <a class="admin-link <?= (($active_admin ?? '') === 'leads') ? 'active' : '' ?>" href="<?= h(ADMIN_URL . 'leads/list.php') ?>"><i class="bi bi-inbox"></i><span>Leads</span></a>

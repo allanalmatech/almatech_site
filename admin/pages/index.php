@@ -101,6 +101,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $slug = trim($slug, '-');
       }
 
+      // The dedicated privacy-policy editor owns its canonical slug.
+      if ($id > 0) {
+        $existing = $db->prepare("SELECT slug FROM pages WHERE id = ? LIMIT 1");
+        if ($existing) {
+          $existing->bind_param('i', $id);
+          $existing->execute();
+          $existing->bind_result($existingSlug);
+          if ($existing->fetch() && $existingSlug === 'privacy-policy' && $slug !== 'privacy-policy') {
+            $errors[] = 'The privacy policy slug cannot be changed.';
+          }
+          $existing->close();
+        }
+      }
+
       // Check if slug already exists (excluding current page and core pages)
       $core_pages = ['home', 'about', 'services', 'projects', 'blog', 'contact'];
       if (!in_array($slug, $core_pages, true)) {
@@ -158,7 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $stmt->close();
 
-        $core_pages = ['home', 'about', 'services', 'projects', 'blog', 'contact'];
+        $core_pages = ['home', 'about', 'services', 'projects', 'blog', 'contact', 'privacy-policy'];
         if ($page && in_array((string)$page['slug'], $core_pages, true)) {
           $errors[] = "Cannot delete core pages ({$page['slug']}).";
         } else {
@@ -202,7 +216,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
 require_once __DIR__ . '/../includes/admin_sidebar.php';
 
 // Core pages that cannot be deleted
-$core_pages = ['home', 'about', 'services', 'projects', 'blog', 'contact'];
+$core_pages = ['home', 'about', 'services', 'projects', 'blog', 'contact', 'privacy-policy'];
 ?>
 
 <div class="admin-main">

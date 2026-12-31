@@ -147,6 +147,7 @@ $base = rtrim((string)($GLOBALS['BASE_URL'] ?? BASE_URL), '/');
             <a class="btn btn-outline-primary" href="<?= ADMIN_URL ?>projects/list.php"><i class="bi bi-briefcase me-1"></i> Manage Projects</a>
             <a class="btn btn-outline-primary" href="<?= ADMIN_URL ?>posts/list.php"><i class="bi bi-journal-text me-1"></i> Manage Posts</a>
             <a class="btn btn-outline-primary" href="<?= ADMIN_URL ?>pages/index.php"><i class="bi bi-file-text me-1"></i> Manage Pages</a>
+            <a class="btn btn-outline-primary" href="<?= ADMIN_URL ?>pages/privacy-policy.php"><i class="bi bi-shield-lock me-1"></i> Edit Privacy Policy</a>
           </div>
         </div>
       </div>

@@ -8,6 +8,8 @@ RewriteEngine On
 
 Options -Indexes
 
+RewriteRule ^privacy-policy/?$ privacy-policy.php [L,QSA]
+
 # Admin
 RewriteRule ^admin/?$ admin/index.php [L,QSA]
 

@@ -69,6 +69,7 @@ $fbase = rtrim((string)BASE_URL, '/');
           <li><a class="footer-a" href="<?= h($fbase) ?>/projects.php">Our work</a></li>
           <li><a class="footer-a" href="<?= h($fbase) ?>/team.php">Team</a></li>
           <li><a class="footer-a" href="<?= h($fbase) ?>/blog.php">Blog</a></li>
+          <li><a class="footer-a" href="<?= h(site_base_path()) ?>/privacy-policy">Privacy Policy</a></li>
         </ul>
       </nav>
 
